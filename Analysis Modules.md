@@ -6,8 +6,10 @@
 
 ### Description
 
-This module creates an interactive R markdown report of the Association ssGSEA results. For each annotation category, an interactive volcano plot is produced for each contrast plotting the Normalized Enrichment Score (NES) vs -log10(FDR value). Hovering over the points will give information on which pathway it corresponds to. Any significantly enriched pathways (determined by the ```fdr_value``` input) are highlighted in red and described in an interactive, searchable table.
-If a category has multiple contrasts, an overview of all contrasts is provided in a heatmap depicting values of enrichment scores with asterisks denoting signficant enrichment.
+This module creates an interactive R markdown report of the Association ssGSEA results. For each contrast, an interactive volcano plot shows the Normalized Enrichment Score (NES) vs -log10(FDR value) for each database pathway analyzed. 
+Hover over a point to see which pathway it corresponds to. 
+Any significantly enriched pathways (determined by the ```fdr_value``` input) are highlighted in red and described in an interactive, searchable table.
+For multi-contrast categories, an overview heatmap shows values of enrichment scores for all contrasts, with asterisks denoting signficant enrichment.
 
 ### Input
 
@@ -24,29 +26,31 @@ Optional inputs:
 
 ### Output
 
-* Interactive report (.html file) describing and visualizing the results of panoply_association.
+* Interactive report (.html file) describing and visualizing the results of panoply_association
 
 ## ```panoply_blacksheep```
 
 ### Description
 
-This module performs outlier analysis using the BlackSheep algorithm for differential extreme value analysis of -omic data (Blumenberg et al., 2019, [preprint](https://www.biorxiv.org/content/10.1101/825067v2.full.pdf)). The [blacksheepr package](https://www.bioconductor.org/packages/release/bioc/html/blacksheepr.html) is used to identify both positive and negative outliers and subsequently perform enrichment analysis across all groups of interest. Outlier count and analysis can be filtered by a provided list of kinases or a user-supplied list of gene names. Enrichment analysis will be performed on all groups supplied in the groups file.
-First, the data table and annotations (if groups file provided) will be formatted (and filtered, if applicable). Outliers are identified within each feature as those values more than 1.5*IQR above (for positive outliers) or below (for negative outliers) the median of the feature, and output as a table. 
-If annotations are provided in a groups file, features are aggregated into their parent gene symbol, and the number of features that are outliers in each gene symbol for each sample as well as the fraction of outliers per gene symbol are tabulated. 
-Enrichment analysis using Fisher's Exact Test is then performed to identify which gene symbols are enriched for outliers within each group, according to the annotations in the provided groups file. To avoid one strong feature driving the enrichment of an ingroup, any features whose fraction of outliers in a given group is less than a given cutoff (default .3) will be filtered out.
-Heatmaps illustrating the fraction of outliers within each significantly enriched gene are produced. 
+This module utilizes the BlackSheep algorithm for differential extreme value analysis of -omic data (Blumenberg et al., 2019, [preprint](https://www.biorxiv.org/content/10.1101/825067v2.full.pdf)) to identify both positive and negative outliers in the data and subsequently perform enrichment analysis across all groups of interest if a groups file is provided. 
+Outlier count and analysis can optionally be filtered by either a user-supplied list of gene names or a list of kinases provided in the module. 
+Using the [blacksheepr package](https://www.bioconductor.org/packages/release/bioc/html/blacksheepr.html), outliers are first identified within each feature (row) as those values more than 1.5*IQR above (for positive outliers) or below (for negative outliers) the median across the feature, and output as a table. The workflow will stop here if no groups file is provided.
+If a groups file is provided, features are aggregated into their parent gene symbol, and both the number and fraction of features that are outliers in each gene are tabulated for each sample. 
+Enrichment analysis using Fisher's Exact Test is then performed to identify which genes are enriched for outliers within each annotation group provided in the groups file. 
+To avoid one or a small number of strong samples driving the enrichment analysis, genes will be filtered out if their fraction of samples containing outliers in a given group is below a minimum value (default = 0.3).
+Heatmaps visualizing the fraction of outliers within each significantly enriched gene are produced. 
 
 ### Input
 
 Required inputs:
 
-* ```input_gct```: (.gct file) normalized data table in the form of a GCT. Any ome type accepted, will be aggregated to gene level.
+* ```input_gct```: (.gct file) normalized data table in the form of a GCT. Any ome type accepted, will be aggregated to gene level
 * ```master_yaml```: (.yaml file) master-parameters.yaml
 * ```output_prefix```: (String) prefix for naming the output tar file
 
 Optional inputs:
 
-* ```apply_filtering```: (Boolean, default = FALSE) flag for filtering the data table. If FALSE, no filtering will occur and outlier results for all gene symbols will be output. If TRUE, data table will be filtered.
+* ```apply_filtering```: (Boolean, default = FALSE) flag for filtering the data table. If FALSE, no filtering will occur and outlier results for all gene symbols will be output. If TRUE, data table will be filtered
 * ```identifiers_file```: (.txt file, default = NULL) used in combination with ```apply_filtering``` = TRUE, option to supply a list of gene symbols for filtering the data table. If no file is provided, a pre-supplied list of kinases will be used for filtering. If a text file is supplied, it will be used for filtering. Gene symbols should be separated by new lines in the user-provided text file.
 * ```groups_file```: (.csv file, default = NULL) subset of sample annotations to be used for calculating enrichment of outliers in these groups. If no groups file is provided, enrichment analysis will not be performed; only outlier counts will be output. 
 * ```fraction_samples_cutoff```: (Float, default = 0.3) value for minimum fraction of samples containing outliers in a given group.
