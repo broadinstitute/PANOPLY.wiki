@@ -8,9 +8,9 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Analysis-Modules.md",
-      "Running Panoply.md",
-      "Navigating Results.md"
+      "Analysis-Modules-.md",
+      "Running-PANOPLY.md",
+      "Navigating-Results.md"
     ]
   },
   "separator": "@",
