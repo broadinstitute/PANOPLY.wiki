@@ -1,10 +1,10 @@
-## ```panoply_blacksheep```
+# ```panoply_blacksheep```
 
-### Description
+## Description
 
 This module utilizes the BlackSheep algorithm for differential extreme value analysis of -omic data (Blumenberg et al., 2019, [preprint](https://www.biorxiv.org/content/10.1101/825067v2.full.pdf)) to identify both positive and negative outliers in the data and subsequently perform enrichment analysis across all groups of interest if a groups file is provided. Outlier count and analysis can optionally be filtered by either a user-supplied list of gene symbols or a list of kinases provided in the module. Using the [blacksheepr package](https://www.bioconductor.org/packages/release/bioc/html/blacksheepr.html), outliers are first identified within each feature (row) as those values more than 1.5 * IQR above (for positive outliers) or below (for negative outliers) the median across the feature. The workflow stops here if no groups file is provided. If a groups file is provided, features are aggregated into their parent gene symbol, and both the number and fraction of features that are outliers in each gene are tabulated for each sample. Enrichment analysis using Fisher's Exact Test is then performed to identify which genes are enriched for outliers within each annotation group provided in the groups file. To avoid one or a small number of strong samples driving the enrichment analysis, genes are filtered out if their fraction of samples containing outliers in a given group is below a minimum value (default = 0.3). Finally, heatmaps visualizing the fraction of outliers within each significantly enriched gene are produced. 
 
-### Input
+## Input
 
 Required inputs:
 
@@ -20,7 +20,7 @@ Optional inputs:
 * ```fraction_samples_cutoff```: (Float, default = 0.3) value for minimum fraction of samples containing outliers in a given group.
 * ```fdr_value```: (Float, default = 0.05) FDR value cutoff to be considered significant
 
-### Output
+## Output
 
 An output tar file that contains the outlier analysis results in a directory called "blacksheep." Subdirectories with the results for "positive" and "negative" outlier analysis include:
 
