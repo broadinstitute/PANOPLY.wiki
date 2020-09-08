@@ -8,7 +8,7 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Analysis Modules.md",
+      "Modules.md",
       "Running Panoply.md",
       "Navigating Results.md"
     ]
