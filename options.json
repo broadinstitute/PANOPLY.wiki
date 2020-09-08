@@ -8,12 +8,12 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Analysis-Modules-.md",
+      "Analysis-Modules.md",
       "Running-PANOPLY.md",
       "Navigating-Results.md"
     ]
   },
-  "separator": "@",
+  "separator": ":",
   "linkTemplate": "./%s",
   "menuFile": "_Sidebar.md",
   "multilang": false,
