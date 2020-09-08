@@ -1,6 +1,6 @@
   * [Home](./Home)
   * [Modules](./Modules)
-    * [panoply association report](./Modules%40panoply association report)
+    * [panoply_association_report](./Modules%40-panoply_association_report)
     * [panoply blacksheep report](./Modules%40panoply blacksheep report)
     * [panoply blacksheep](./Modules%40panoply blacksheep)
   * [Running Panoply](./Running Panoply)
