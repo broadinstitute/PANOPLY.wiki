@@ -12,6 +12,7 @@
 ## Input
 
 Required inputs:
+
 * ```inputData```: (`.tar` file) tarball from ```panoply_parse_sm_table```
 * ```type```: (String) data type
 * ```standalone```: (String) 
