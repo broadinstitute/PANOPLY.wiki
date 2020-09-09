@@ -2,8 +2,34 @@
 
 ## Description
 
+This module sets up directories and code for running CNA analysis.
 
 ## Input
 
+Required inputs:
+
+* ```tarball```: (`.tar` file) tarball from ```panoply_sampleqc```
+* ```type```: (String) data type
+* ```yaml```: (`.yaml` file) master-parameters.yaml
+
+Optional inputs:
+
+* ```groupsFile```: (`.csv` file) subset of sample annotations
+* ```subType```: (String)
+* ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs
+* ```minCnaN```: (Int, default = 5)
 
 ## Output
+
+Tarball including:
+
+* `.csv` files
+	* `all-cna-matrix`
+	* `all-[]ome-matrix`
+	* `all-rna-matrix`
+
+* `.txt` files
+	* `subgroups`
+
+* `.tsv` files
+	* `file_table`
