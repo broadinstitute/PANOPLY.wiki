@@ -21,9 +21,9 @@ Required inputs:
 Optional inputs:
 
 * ```analysisDir```: (String) name of analysis directory
-* ```groupsFile```:
+* ```groupsFile```: (`.csv` file) subset of sample annotations
 * ```subType```: (String)
-* ```fdr_assoc```: (Float)
+* ```fdr_assoc```: (Float, default = 0.01) FDR cutoff value for significance
 * ```ndigits```: (Int, default = 5)
 * ```na_max```: (Float, default = 0.7) maximum allowed NA values per protein/site/row; can be fraction.
 * ```sample_na_max```: (Float, default = 0.8) maximum allowed fraction of NA values per sample/column; pipeline error if violated.
