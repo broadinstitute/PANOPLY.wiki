@@ -1,9 +1,9 @@
-```panoply_accumulate```
+# ```panoply_accumulate```
 
-# Description
+## Description
 
 
-# Input
+## Input
 
 Required inputs:
 * ```input_tar```: (`.tar` file)
@@ -13,7 +13,7 @@ Optional inputs:
 * ```output_tar```: (String, default = 'panoply_contrasts.tar') name of output `.tar` file
 * ```analysisDir```: (String, default = 'input_tarball') name of analysis directory
 
-# Output
+## Output
 
 Tarball including:
 * 
