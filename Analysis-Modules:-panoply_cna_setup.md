@@ -16,7 +16,7 @@ Optional inputs:
 
 * ```groupsFile```: (`.csv` file) subset of sample annotations
 * ```subType```: (String)
-* ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs
+* ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs for parallelism
 * ```minCnaN```: (Int, default = 5)
 
 ## Output
