@@ -21,6 +21,8 @@ Optional inputs:
 * ```subType```: (String)
 * ```clustering_sd_threshold```: (Int, default = 2) threshold for filtering data before consensus clustering
 * ```clustering_na_threshold```: (Float, default = 0.5) maximum fraction of missing values for clustering; rest are imputed.
+* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
+* ```outFile	```: (String, default = 'panoply_cluster-output.tar') name for output tar file
 
 ## Output
 
