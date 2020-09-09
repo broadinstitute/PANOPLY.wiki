@@ -11,8 +11,8 @@ For multi-contrast categories, an overview heatmap shows NES values for all cont
 
 Required inputs:
 
-* ```input_tar```: (.tar file) output tar file containing results from panoply_association
-* ```master_yaml```: (.yaml file) master-parameters.yaml
+* ```input_tar```: (`.tar` file) output tar file containing results from panoply_association
+* ```master_yaml```: (`.yaml` file) master-parameters.yaml
 * ```label```: (String) directory name within the tar file
 * ```type```: (String) -ome type
 
@@ -22,4 +22,4 @@ Optional inputs:
 
 ## Output
 
-* Interactive report (.html file) describing and visualizing the results of panoply_association
+* Interactive report (`.html` file) describing and visualizing the results of panoply_association

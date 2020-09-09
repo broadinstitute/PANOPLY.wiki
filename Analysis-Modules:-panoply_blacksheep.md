@@ -8,15 +8,15 @@ This module utilizes the BlackSheep algorithm for differential extreme value ana
 
 Required inputs:
 
-* ```input_gct```: (.gct file) normalized data table in the form of a GCT. Any ome type is accepted, will be aggregated to gene level.
-* ```master_yaml```: (.yaml file) master-parameters.yaml
+* ```input_gct```: (`.gct` file) normalized data table in the form of a GCT. Any ome type is accepted, will be aggregated to gene level.
+* ```master_yaml```: (`.yaml` file) master-parameters.yaml
 * ```output_prefix```: (String) prefix for naming the output tar file
 
 Optional inputs:
 
 * ```apply_filtering```: (Boolean, default = FALSE) flag for filtering the data table. If FALSE, no filtering will occur and outlier results for all gene symbols will be output. If TRUE, data table will be filtered according to ```identifiers_file```.
-* ```identifiers_file```: (.txt file, default = NULL) used in combination with ```apply_filtering``` = TRUE, this is an option to supply a list of gene symbols for filtering the data table. If no file is provided, a list of kinases included in the module will be used for filtering. If a text file is supplied, it will be used for filtering. Gene symbols should be separated by new lines in the user-provided text file.
-* ```groups_file```: (.csv file, default = NULL) subset of sample annotations to be used for calculating enrichment of outliers in these groups. If no groups file is provided, enrichment analysis will not be performed and only outlier counts will be output. 
+* ```identifiers_file```: (`.txt` file, default = NULL) used in combination with ```apply_filtering``` = TRUE, this is an option to supply a list of gene symbols for filtering the data table. If no file is provided, a list of kinases included in the module will be used for filtering. If a text file is supplied, it will be used for filtering. Gene symbols should be separated by new lines in the user-provided text file.
+* ```groups_file```: (`.csv` file, default = NULL) subset of sample annotations to be used for calculating enrichment of outliers in these groups. If no groups file is provided, enrichment analysis will not be performed and only outlier counts will be output. 
 * ```fraction_samples_cutoff```: (Float, default = 0.3) value for minimum fraction of samples containing outliers in a given group.
 * ```fdr_value```: (Float, default = 0.05) FDR value cutoff to be considered significant
 

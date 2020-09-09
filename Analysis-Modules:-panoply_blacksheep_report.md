@@ -8,9 +8,9 @@ This module creates an interactive R markdown report of the significant results 
 
 Required inputs:
 
-* ```input_tar```: (.tar file) output tar file from panoply_blacksheep.
+* ```input_tar```: (`.tar` file) output tar file from panoply_blacksheep.
 * ```output_prefix```: (String) prefix used to name the output tar file in panoply_blacksheep.
 
 ## Output
 
-* Interactive report (.html file) describing and visualizing the results of BlackSheep.
+* Interactive report (`.html` file) describing and visualizing the results of BlackSheep.
