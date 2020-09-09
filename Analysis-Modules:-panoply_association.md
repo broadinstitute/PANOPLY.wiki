@@ -33,8 +33,8 @@ Optional inputs:
 * ```duplicate_gene_policy```: (String, default = 'maxvar')
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
 * ```organism```: (String, default = 'human')
-* ```codeDir```: (String) '/prot/proteomics/Projects/PGDAC/src'
-* ```outFile```: (String) 'panoply_association-output.tar'
+* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
+* ```outFile```: (String, default = 'panoply_association-output.tar') name of output tar file
 
 
 ## Output

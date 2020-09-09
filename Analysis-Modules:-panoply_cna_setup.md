@@ -18,6 +18,8 @@ Optional inputs:
 * ```subType```: (String)
 * ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs for parallelism
 * ```minCnaN```: (Int, default = 5)
+* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
+* ```outFile	```: (String, default = 'panoply_cna_setup-output.tar') name for output tar file
 
 ## Output
 

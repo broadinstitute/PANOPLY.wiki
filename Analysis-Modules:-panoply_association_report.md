@@ -2,10 +2,7 @@
 
 ## Description
 
-This module creates an interactive R markdown report of the Association ssGSEA results. For each contrast, an interactive volcano plot shows the Normalized Enrichment Score (NES) vs -log10 of the FDR value for each database pathway analyzed. 
-Hovering over a point reveals which pathway it corresponds to. 
-Any significantly enriched pathways (determined by the ```fdr_value``` input) are highlighted in red and described in an interactive, searchable table.
-For multi-contrast categories, an overview heatmap shows NES values for all contrasts, with asterisks denoting signficant enrichment.
+This module creates an interactive R markdown report of the Association ssGSEA results. For each contrast, an interactive volcano plot shows the Normalized Enrichment Score (NES) vs -log10 of the FDR value for each database pathway analyzed. Hovering over a point reveals which pathway it corresponds to. Any significantly enriched pathways (determined by the ```fdr_value``` input) are highlighted in red and described in an interactive, searchable table. For multi-contrast categories, an overview heatmap shows NES values for all contrasts, with asterisks denoting signficant enrichment.
 
 ## Input
 
@@ -22,4 +19,4 @@ Optional inputs:
 
 ## Output
 
-* Interactive report (`.html` file) describing and visualizing the results of panoply_association
+Interactive report (`.html` file) describing and visualizing the results of panoply_association

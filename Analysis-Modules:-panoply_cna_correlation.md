@@ -16,6 +16,7 @@ Require inputs:
 Optional inputs:
 
 * ```subType```: (String)
+* ```outFile	```: (String, default = 'panoply_cna_correlation-output.tar') name for output tar file
 
 ## Output
 
