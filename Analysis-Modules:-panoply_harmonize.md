@@ -31,6 +31,9 @@ Optional inputs:
 * ```duplicate_gene_policy```: (String, default = 'maxvar')
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
 * ```organism```: (String, default = 'human')
+* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
+* ```dataDir```: (String, default = '/prot/proteomics/Projects/PGDAC/data')
+* ```outFile```: (String, default = 'panoply_harmonize-output.tar') name of output tar file
 
 ## Output
 
