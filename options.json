@@ -9,6 +9,8 @@
     "order": [
       "Home.md",
       "Analysis-Modules.md",
+      "Report-Modules.md",
+      "Support-Modules.md",
       "Running-PANOPLY.md",
       "Navigating-Results.md"
     ]
