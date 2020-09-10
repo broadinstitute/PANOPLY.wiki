@@ -13,4 +13,4 @@ Required inputs:
 
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of BlackSheep.
+Interactive report (`.html` file) describing and visualizing the results of ```panoply_blacksheep```.

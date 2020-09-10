@@ -16,4 +16,4 @@ Required inputs:
 
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of panoply_cna_correlation
+Interactive report (`.html` file) describing and visualizing the results of ```panoply_cna_correlation```.

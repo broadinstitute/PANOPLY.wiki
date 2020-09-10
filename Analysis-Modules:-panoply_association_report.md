@@ -19,4 +19,4 @@ Optional inputs:
 
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of panoply_association
+Interactive report (`.html` file) describing and visualizing the results of ```panoply_association```.
