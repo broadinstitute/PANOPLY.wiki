@@ -2,6 +2,13 @@
 
 The following links provide documentation on each PANOPLY report module:
 
+* [panoply_association_report](./Report-Modules%3A-panoply_association_report)
+* [panoply_blacksheep_report](./Report-Modules%3A-panoply_blacksheep_report)
+* [panoply_cna_correlation_report](./Report-Modules%3A-panoply_cna_correlation_report)
+* [panoply_normalize_ms_data_report](./Report-Modules%3A-panoply_normalize_ms_data_report)
+* [panoply_rna_protein_correlation_report](./Report-Modules%3A-panoply_rna_protein_correlation_report)
+* [panoply_sampleqc_report](./Report-Modules%3A-panoply_sampleqc_report)
+* [panoply_ssgsea_report](./Report-Modules%3A-panoply_ssgsea_report)
 
 The following runtime parameters apply to each task, they can be changed but have the following defaults:
 

@@ -2,6 +2,12 @@
 
 The following links provide documentation on each PANOPLY supporting module:
 
+* [panoply_accumulate](./Support-Modules%3A-panoply_accumulate)
+* [panoply_cmap_annotate](./Support-Modules%3A-panoply_cmap_annotate)
+* [panoply_cna_setup](./Support-Modules%3A-panoply_cna_setup)
+* [panoply_download](./Support-Modules%3A-panoply_download)
+* [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
+* [panoply_unified_pre](./Support-Modules%3A-panoply_unified_pre)
 
 The following runtime parameters apply to each task, they can be changed but have the following defaults:
 
