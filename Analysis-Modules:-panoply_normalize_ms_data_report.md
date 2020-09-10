@@ -2,6 +2,7 @@
 
 ## Description
 
+This module creates an interactive R markdown report of the ```panoply_normalize_ms_data``` results. 
 
 ## Input
 
