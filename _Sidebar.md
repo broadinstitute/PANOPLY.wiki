@@ -28,7 +28,7 @@
     * [panoply_download](./Support-Modules%3A-panoply_download)
     * [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
     * [panoply_unified_pre](./Support-Modules%3A-panoply_unified_pre)
-  * [Running PANOPLY](./Running-PANOPLY)
+  * [PANOPLY Tutorial](./PANOPLY-Tutorial)
   * [Navigating Results](./Navigating-Results)
 
 
