@@ -1,28 +1,30 @@
-# Introduction
+## Introduction
 
 Welcome to the PANOPLY wiki!
 
+[PANOPLY](https://github.com/broadinstitute/PANOPLY) is a cloud-based platform for applying statistical and machine learning algorithms to transform multi-omic data from cancer samples into biologically meaningful and interpretable results. PANOPLY leverages [Terra](http://app.terra.bio), and is designed to be flexible, automated, reproducible, scalable, and secure. A wide array of [algorithms](https://github.com/broadinstitute/PANOPLY/wiki) for proteogenomic data analysis have been implemented in PANOPLY.
 
+Documentation and Tutorial can be found in the **Sidebar**.
 
-# Requirements
+## Requirements
 
-## Terra account
+1. To run PANOPLY, you need a Terra account. To create an account follow the steps [here](https://support.terra.bio/hc/en-us/articles/360034677651-Account-setup-and-exploring-Terra). 
+2. Once you have an account, you need to create a [billing project](https://support.terra.bio/hc/en-us/articles/360026182251-How-to-set-up-billing-in-Terra). The free credits program previously available has been suspended. Please follow  `Set up billing in Terra from scratch - in three steps` to set up your billing account.
 
-* Google billing account
+## Inputs
 
-## Input files
-
-* epxression matrices
-* sample annotation file
- 
+Input data consists of a **ZIP** compressed file containing *at least one proteome data type and annotation*, along with any additional files:
+    - GCT (proteome, phosphoproteome, acetylome, ubiquitylome, RNA, CNA)
+    - CSV (annotation, groups)
+    - YAML (parameters -- defaults to master-parameters.yaml on PANOPLY_PRODUCTION workspace)
+    - GMT (ptmseaDB, gseaDB -- pathway databases for PTMSEA/GSEA, defaults to versions on PANOPLY_PRODUCTION) 
 
 ## Data formats
 
 |File                   | Specification                                                                                |
 |-----------------------|----------------------------------------------------------------------------------------------|
-|Experiment Design File | This file should contain at least Sample.ID, Experiment and Channel columns. Sample.IDs must be unique, valid R names; duplicate samples should have the same sample names but include a replicate.indicator, eg. `.REP`, followed by an unique suffix: `<name>.REP1`. Additional columns in the file will be treated as sample annotation; could be derived from Spectrum Mill `reporter_sample_template`                                                                  |
-|`.gct`                 | [version #1.3](https://clue.io/connectopedia/gct_format), [version #1.2](http://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide#GCT). Find more information about converting to `.GCT` from various formats such as (`.txt`, `.cdt`, etc) [here](http://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide).|
-|`.cls`                 | Find more information [here](http://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide#CLS). |
+|Experiment Design File | This file should contain at least Sample.ID, Experiment, Channel and Type columns. Sample.IDs must be unique, valid R names; duplicate samples should have unique Sample.IDs, but include an additional Participant column with the same participant name for replicated samples. Additional columns in the file will be treated as sample annotations. For Spectrum Mill users, this could be derived from the `reporter_sample_template`.                                                                  |
+|`.gct`                 | [version #1.3](https://clue.io/connectopedia/gct_format). Find more information about converting to `.GCT` from various formats such as `.txt`, `.cdt`, etc.  [here](http://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide).|
 
 
 
