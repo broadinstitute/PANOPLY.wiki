@@ -133,12 +133,38 @@ run_panda()
 ```
 This will take a while (a few hours) to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, `participants`, `samples` and `sample_set` tables in the `DATA` tab will be populated, 
 
-![*Figure 7.* Data Tab in the workspace]()
+![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab.png)
 
 and several directories with data files will be created on the google bucket (accessed via the `Files` button on the left side in the `DATA` tab).
 
-![*Figure 8.* Files in google bucket associated with workspace]
+![*Figure 8.* Files in google bucket associated with workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/google-bucket.png)
 
+
+## 4. Run Workflow
+Once the startup notebook has completed running, and the data tables and files have been populated, navigate to the `WORKFLOWS` tab, locate the `panoply_main` workflow and click on it. A screen like the image below will appear:
+
+![*Figure 9.* The `panoply_main` workflow screen for setting inputs and running the workflow](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/panoply-main.png)
+
+In the top section, ensure that:
+
+- The `Run workflow(s) with inputs defined by data table` radio button is selected
+- Under `Step 1`, the root entity type is set to `sample_set`
+
+Click `SELECT DATA` under `Step 2` and select the `all` sample_set:
+
+![*Figure 10.* Choosing data to run the `panoply_main` workflow on](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/select-data.png)
+
+Click `OK` on the `Select Data` screen to return to the `panoply_main` workflow. Click `SAVE` to save your choices, at which point the `RUN ANALYSIS` button will be enabled. Note that all the required and optional input for the workflow are automatically filled in, and linked to appropriate data files in the Google bucket via columns in the data table. 
+
+Start the workflow by clicking the `RUN ANALYSIS` button, and confirm launch by clicking the `LAUNCH` button on the popup:
+
+![*Figure 11.* The `Confirm Launch` popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/confirm-launch.png)
+
+The progress of the launched job can be monitored using the `JOB HISTORY` tab:
+
+![*Figure 12.* THe `JOB HISTORY` tab](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history.png)
+
+## 5. Inspect and download results
 
 ### References
 
