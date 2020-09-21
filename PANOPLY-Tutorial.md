@@ -162,9 +162,19 @@ Start the workflow by clicking the `RUN ANALYSIS` button, and confirm launch by 
 
 The progress of the launched job can be monitored using the `JOB HISTORY` tab:
 
-![*Figure 12.* THe `JOB HISTORY` tab](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history.png)
+![*Figure 12.* The `JOB HISTORY` tab](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history.png)
 
 ## 5. Inspect and download results
+On successful completion of the submitted job, the `JOB HISTORY` tab will show a `Succeeded` status for the job. 
+
+![*Figure 13.* The `JOB HISTORY` tab after successful job completion.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-success.png)
+
+Click on `View` (circled in red in the Figure) to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
+
+![*Figure 14.* The `Job Manager` page.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-manager.png)
+
+There are several `*_report`s that are HTML files with a summary of the results from the appropriate analysis modules. In addition, all the reports with single-sample GSEA output is contained in the `summary_and_ssgsea` section. The complete output including all output tables, figures and results can be found in the file pointed to by `panoply_full`. All output files reside on the Google bucket associated with the execution workspace, and can be accessed by clicking on the links in the `OUTPUTS` page. Many files can be viewed directly by following the links, and all files can be downloaded either through the browser, or using the `gsutil cp` command in a terminal window. Detailed descriptions of the reports and results can be found in the [PANOPLY Documentation](https://github.com/broadinstitute/PANOPLY/wiki).
+
 
 ### References
 
