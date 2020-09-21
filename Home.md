@@ -27,4 +27,15 @@ Input data consists of a **ZIP** compressed file containing *at least one proteo
 |`.gct`                 | [version #1.3](https://clue.io/connectopedia/gct_format). Find more information about converting to `.GCT` from various formats such as `.txt`, `.cdt`, etc.  [here](http://software.broadinstitute.org/cancer/software/genepattern/file-formats-guide).|
 
 
+## Documentation
+#### === Under Active Development ===
+
+PANOPLY modules are grouped into `Analysis`, `Report` and `Support` categories. There is also documentation on navigating results. In addition, a step-by-step tutorial is included. The documentation main pages are listed below, and can also be accessed using the sidebar for this Wiki.
+
+* [Analysis Modules](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules)
+* [Report Modules](https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules)
+* [Support Modules](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules)
+* [Navigating Results](https://github.com/broadinstitute/PANOPLY/wiki/Navigating-Results)
+* [Tutorial](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial)
+* [PANOPLY without Terra](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-without-Terra)
 

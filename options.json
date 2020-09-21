@@ -8,11 +8,12 @@
     "exclude": [],
     "order": [
       "Home.md",
+      "PANOPLY-Tutorial.md",
       "Analysis-Modules.md",
       "Report-Modules.md",
       "Support-Modules.md",
-      "PANOPLY-Tutorial.md",
-      "Navigating-Results.md"
+      "Navigating-Results.md",
+      "PANOPLY-without-Terra.md"
     ]
   },
   "separator": ":",
