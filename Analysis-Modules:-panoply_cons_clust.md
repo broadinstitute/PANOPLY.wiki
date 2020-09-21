@@ -2,10 +2,7 @@
 
 ## Description
 
-* Uses consensus clustering.
-* Filters proteome data to remove all proteins with missing data and standard deviation <= 1.5.
-* Transforms resulting data set into 1000 bootstrap sample data sets.
-* Clusters the bootstrap data sets using k-means clustering with upto six clusters.
+This module utilizes resampling-based consensus clustering [1] to derive robust proteome clusters. First, the data matrix is filtered to remove all proteins standard deviation of `$clustering_sd_threshold`. The resulting data matrix is then transformed into 1,000 bootstrap sample data sets which are clustered into *K* clusters using k-means. From the distribution of bootstrap iterations, a consensus matrix is constructed whose the entrie (i, j )  records the number of times items i and j are assigned to the same cluster divided by the total number of times both items are selected. Thus, a perfect consensus matrix corresponds to a matrix with all entries to either 0 or 1. A range of possible cluster numbers *K* between 2 and 10 are evaluated and the best *K* is determined by comparing the *empirical cumulative distribution (CDF)* of the resulting consensus matrices. To compare the clusterings the increase of CDF area *K <sub>delta</sub>* is evaluated and the *K* with the largest *K <sub>delta</sub>* is defined as best *K*.
 
 ## Input
 
@@ -30,7 +27,7 @@ Tarball including:
 
 * `.png` files
 	* `.consensus.all.k.plot`
-	* `.consensus.all.plot.k[2-8]`
+	* `.consensus.all.plot.k[2-10]`
 	* `.cormatrix`
 	* `.geneheatmap`
 	* `geneheatmaptopgenes`
@@ -44,6 +41,7 @@ Tarball including:
 
 * `.cls` files
 	* `-Cluster`
+	
 
 * `.txt` files
 	* `.bestclus`
@@ -53,3 +51,9 @@ Tarball including:
 	* `samplebysamples`
 	* `selectmarker`
 	* `subclassmarkers`
+	
+
+## References
+
+1. Monti, S. et al. **Consensus Clustering: A Resampling-Based Method for Class Discovery and Visualization of Gene Expression Microarray Data.** Mach. Learn. 52, 91-118 (2003).
+	
