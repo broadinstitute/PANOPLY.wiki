@@ -10,6 +10,7 @@ Required inputs:
 
 * ```input_tar```: (`.tar` file) output tar file from panoply_blacksheep.
 * ```output_prefix```: (String) prefix used to name the output tar file in panoply_blacksheep.
+* ```type```: (String) data type
 
 ## Output
 
