@@ -2,7 +2,7 @@
 
 ## Description
 
-Module to perform unsupervised non-negative matrix factorization (NMF)-based multi-omics clustering. 
+Workflow to perform unsupervised non-negative matrix factorization (NMF)-based multi-omics clustering. 
 
 
 ### Non-negative matrix factorization (NMF)
@@ -55,8 +55,11 @@ To test for overrepresentation of categorial variables defined under `group.cols
 * ```no_plot```: (Boolean, default=FALSE) If TRUE downstream analyses of teh clustering results will be performed and the R-object after NMF clustering will be returned.
 * ```output_prefix```: (String, default = "results_nmf") name for output tar file.
 
-### yaml:
-
+### yaml-exclusive parameters:
+* ```core_membership```: (Float, default=0.5) Minimal clusetr membership score to define the cluster core. 
+* ```method```: (String, default=brunet). NMF method.
+* ```filt_mode```: (String, default='global')
+* ```impute_k```: (Int, default=5)
 
 ## Output
 
