@@ -9,7 +9,7 @@ This module utilizes the BlackSheep algorithm for differential extreme value ana
 Required inputs:
 
 * ```input_gct```: (`.gct` file) normalized data table in the form of a GCT. Any ome type is accepted, will be aggregated to gene level.
-* ```master_yaml```: (`.yaml` file) master-parameters.yaml
+* ```master_yaml```: (`.yaml` file) master parameters file
 * ```output_prefix```: (String) prefix for naming the output tar file
 
 Optional inputs:
