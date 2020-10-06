@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules:-panoply_download
-
 # ```panoply_download```
 
 ## Description

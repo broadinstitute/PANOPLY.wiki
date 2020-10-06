@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_cna_correlation_report
-
 # ```panoply_cna_correlation_report```
 
 ## Description

@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_ssgsea_report
-
 # ```panoply_ssgsea_report```
 
 ## Description

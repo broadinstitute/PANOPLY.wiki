@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_sampleqc_report
-
 # ```panoply_sampleqc_report```
 
 ## Description

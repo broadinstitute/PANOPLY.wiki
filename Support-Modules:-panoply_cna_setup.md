@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules:-panoply_cna_setup
-
 # ```panoply_cna_setup```
 
 ## Description

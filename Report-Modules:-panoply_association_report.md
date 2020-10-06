@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_association_report
-
 # ```panoply_association_report```
 
 ## Description

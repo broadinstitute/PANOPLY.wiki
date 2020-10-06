@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules:-panoply_mo_nmf_pre
-
 # ```panoply_mo_nmf_pre```
 
 ## Description

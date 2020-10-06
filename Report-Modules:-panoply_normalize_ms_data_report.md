@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_normalize_ms_data_report
-
 # ```panoply_normalize_ms_data_report```
 
 ## Description

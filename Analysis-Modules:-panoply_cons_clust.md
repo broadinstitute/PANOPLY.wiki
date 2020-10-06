@@ -1,5 +1,3 @@
-Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_cons_clust
-
 # ```panoply_cons_clust```
 
 ## Description
