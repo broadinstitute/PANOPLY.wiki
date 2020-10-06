@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_normalize_ms_data
+
 # ```panoply_normalize_ms_data```
 
 ## Description

@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_immune_analysis_report
+
 # ```panoply_immune_analysis_report```
 
 ## Description

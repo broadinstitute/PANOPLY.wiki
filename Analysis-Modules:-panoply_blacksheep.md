@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_blacksheep
+
 # ```panoply_blacksheep```
 
 ## Description

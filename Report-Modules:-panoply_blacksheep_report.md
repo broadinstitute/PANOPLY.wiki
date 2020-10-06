@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules:-panoply_blacksheep_report
+
 # ```panoply_blacksheep_report```
 
 ## Description

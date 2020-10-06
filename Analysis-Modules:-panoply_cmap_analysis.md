@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_cmap_analysis
+
 # ```panoply_cmap_analysis```
 
 ## Description

@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules:-panoply_harmonize
+
 # ```panoply_harmonize```
 
 ## Description

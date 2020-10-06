@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_rna_protein_correlation
+
 # ```panoply_rna_protein_correlation```
 
 ## Description

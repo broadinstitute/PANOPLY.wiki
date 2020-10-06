@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules:-panoply_mo_nmf
+
 # ```panoply_mo_nmf```
 
 ## Description

@@ -1,3 +1,5 @@
+Documentation at https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules:-panoply_parse_sm_table
+
 # ```panoply_parse_sm_table```
 
 ## Description
