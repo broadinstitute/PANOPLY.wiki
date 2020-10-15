@@ -24,6 +24,13 @@ Optional inputs:
 
 ## Output
 
-Tarball including:
-* 
-* 
+Tarball including the following within the immune-analysis directory:
+* `.csv` files:
+	* ESTIMATE results (estimate-scores.csv)
+	* xCell results (xcell-scores.csv)
+	* ImmuneSubtypeClassifier results (immune-subtype.csv)
+	* Immune subtype enrichment analysis results (immune-subtype-enrichment.csv; filtered results for ```fdr```: immune-subtype-enrichment-pval*.csv)
+	
+* `.pdf` files:
+	* Heatmap of xCell scores (xcell-scores-heatmap.pdf)
+	* Plots of xCell and ESTIMATE scores (xCell-vs-ESTIMATE-plots.pdf)
