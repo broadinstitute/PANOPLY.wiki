@@ -8,7 +8,7 @@ This module creates an interactive R markdown report of the Association ssGSEA r
 
 Required inputs:
 
-* ```input_tar```: (`.tar` file) output tar file containing results from panoply_association
+* ```input_tar```: (`.tar` file) output tar file containing results from ```panoply_association```
 * ```master_yaml```: (`.yaml` file) master parameters file
 * ```label```: (String) directory name within the tar file
 * ```type```: (String) -ome type
