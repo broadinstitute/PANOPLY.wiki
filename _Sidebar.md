@@ -30,6 +30,7 @@
     * [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
     * [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
     * [panoply_parse_sm_table](./Support-Modules%3A-panoply_parse_sm_table)
+    * [panoply_unified_assemble_results](./Support-Modules%3A-panoply_unified_assemble_results)
   * [Navigating Results](./Navigating-Results)
   * [PANOPLY without Terra](./PANOPLY-without-Terra)
 
