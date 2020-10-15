@@ -11,6 +11,7 @@ Required inputs:
 * ```analysisDir```: (String) name of analysis directory
 * ```ssgsea_assoc_tars```: (Array[File]) array of `.tar` files from ssGSEA results from panoply_association
 * ```ssgsea_clust_tars```: (Array[File]) array of `.tar` files from ssGSEA results from panoply_cons_clust
+* ```output_prefix```: (String) prefix to be added to the summary_tar and full_tar output names (usually set to omics type eg: 'proteome' etc.)
 
 Optional inputs:
 * ```ptmsea```: (File)

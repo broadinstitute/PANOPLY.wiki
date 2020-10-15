@@ -9,10 +9,11 @@ The following links provide documentation on each PANOPLY supporting module:
 * [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
 * [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
 * [panoply_parse_sm_table](./Support-Modules%3A-panoply_parse_sm_table)
-* [panoply_unified_pre](./Support-Modules%3A-panoply_unified_pre)
+* [panoply_unified_assemble_results](./Support-Modules%3A-panoply_unified_assemble_results)
 
-The following runtime parameters apply to each task, they can be changed but have the following defaults:
+The following runtime parameters apply to each task, they can be changed but have the following defaults unless otherwise specified:
 
-* ```ram_gb```: (Float, default = 2) number of GB of memory
-* ```local_disk_gb```: (Int, default = 10) local disk HDD
-* ```num_preemptions```: (Int, default = 0) number of preemtible attempts
+* ```memory```: (Int, default = 10) number of GB of memory
+* ```disk_space```: (Int, default = 20) local disk SSD
+* ```num_threads```: (Int, default = 1) number of cpu threads
+* ```num_preemptions```: (Int, default = 0) number of preemptible attempts
