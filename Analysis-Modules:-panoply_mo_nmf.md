@@ -49,23 +49,28 @@ To test for overrepresentation of categorial variables defined under `group.cols
 * ```seed```: (String, default = 'random') Seed method for NMF factorization.
 * ```gene_column```: (String, default = 'geneSymbol') Column name in rdesc in the GCT file that contains gene symbols.
 * ```z_score```: (Boolean, default = TRUE) If TRUE, rows in the data matrix will be z-scored.
-* ```impute```: (Boolean, default = FALSE) If TRUE, the data matrix will be first filtered for features present in >70% of samples. The remaining missing values will be imputed via KNN (R packagee `impute`).'
+* ```impute```: (Boolean, default = FALSE) If TRUE, the data matrix will be first filtered for features present in >70% of samples. The remaining missing values will be imputed via KNN (R package `impute`).'
 * ```exclude_2```: (Boolean, default = TRUE) If TRUE, 'k=2' will be excluded from calculation of the optimal rank.
-* ```sd_min```: (Float, default = 005) Lowest percentile of standard deviation across row to remove from the data. 0 means all data will be used, 0.1 means 10 percent of the data with lowest sd will be removed. Will be applied before z-scoring (optional)
-* ```no_plot```: (Boolean, default=FALSE) If TRUE downstream analyses of teh clustering results will be performed and the R-object after NMF clustering will be returned.
-* ```output_prefix```: (String, default = "results_nmf") name for output tar file.
+* ```sd_min```: (Float, default = 0.05) Lowest percentile of standard deviation (SD) across row to remove from the data. 0 means all data will be used, 0.1 means 10 percent of the data with lowest SD will be removed. Will be applied before z-scoring (optional).
+* ```filt_mode```: (String, default = "global") Determines how the SD filter will be applied to the multi-omics data matrix:
+  - ```global```: apply filter globally to the multi-omics data matrix
+  - ```separate```: apply filter to each data type separately
+  - ```equal```: filter the multi-omics data matrix such that each data type will be represented by the same number of features. The number of features used to represent each data type _N<sub>feat</sub>_ is determined by the data type with smallest number of features. Other data types will be filtered to retain the _N<sub>feat</sub>_ most variable features.
+* ```no_plot```: (Boolean, default=FALSE) If TRUE no downstream analyses of the clustering results will be performed and the R-object after NMF clustering will be returned.
+* ```output_prefix```: (String, default = "results_nmf") name of the output ```.tar``` file.
 
 ### yaml-exclusive parameters:
-* ```core_membership```: (Float, default=0.5) Minimal clusetr membership score to define the cluster core. 
-* ```method```: (String, default=brunet). NMF method.
-* ```filt_mode```: (String, default='global')
+* ```core_membership```: (Float, default=0.5) Minimal cluster membership score to define the cluster core. 
+* ```method```: (String, default=brunet). NMF method
 * ```impute_k```: (Int, default=5)
 
 ## Output
 
 * ```results_nmf.tar```: Results of NMF clustering pipeline.
-* ```results_ssgsea.tar```: Results of ```panoply_ssgsea``` applied to the NMF results
-* ```report-${label}.html```: Summary report of ssGSEA applied to the NMF results.
+* ```NMF clustering results - ${label}.html```: Summary report of NMF clustering pipeline.
+* ```results_ssgsea.tar```: Results of ```panoply_ssgsea``` applied to the NMF results.
+* ```ssGSEA report - ${label}.html```: Summary report of ssGSEA applied to the NMF results.
+
 
 ## References
 

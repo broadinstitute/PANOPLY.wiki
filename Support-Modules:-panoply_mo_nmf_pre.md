@@ -2,7 +2,7 @@
 
 ## Description
 
-Preprocessing for ```panoply_mo_nmf``` module.
+This module assembles the input for the ```panoply_mo_nmf``` module.
 
 ## Input
 

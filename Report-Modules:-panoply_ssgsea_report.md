@@ -2,7 +2,7 @@
 
 ## Description
 
-This module creates an interactive R markdown report of the ssGSEA results. 
+This module creates an R markdown report to summarize results of the ```panoply_ssgsea``` module. 
 
 ## Input
 
@@ -14,4 +14,4 @@ Required inputs:
 
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of ```panoply_rna_protein_correlation```.
+Report (`.html` file) describing and visualizing the results of ```panoply_ssgsea```.
