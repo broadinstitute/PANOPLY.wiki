@@ -2,7 +2,7 @@
 
 ## Description
 
-This module utilizes resampling-based consensus clustering [1] to derive robust proteome clusters. First, the data matrix is filtered to remove all proteins standard deviation of `$clustering_sd_threshold`. The resulting data matrix is then transformed into 1,000 bootstrap sample data sets which are clustered into *K* clusters using k-means. From the distribution of bootstrap iterations, a consensus matrix is constructed whose the entrie (i, j )  records the number of times items i and j are assigned to the same cluster divided by the total number of times both items are selected. Thus, a perfect consensus matrix corresponds to a matrix with all entries to either 0 or 1. A range of possible cluster numbers *K* between 2 and 10 are evaluated and the best *K* is determined by comparing the *empirical cumulative distribution (CDF)* of the resulting consensus matrices. To compare the clusterings the increase of CDF area *K <sub>delta</sub>* is evaluated and the *K* with the largest *K <sub>delta</sub>* is defined as best *K*.
+This module utilizes resampling-based consensus clustering [1] to derive robust proteome clusters. First, the data matrix is filtered to remove all proteins with standard deviation (sd) of <`$clustering_sd_threshold` across sample columns. The resulting data matrix is then transformed into 1,000 bootstrap sample data sets which are clustered into *K* clusters using k-means. From the distribution of bootstrap iterations, a consensus matrix is constructed whose the entries _(i, j)_  record the number of times items _i_ and _j_ were assigned to the same cluster divided by the total number of times both items are selected. Thus, a perfect consensus matrix corresponds to a matrix with all entries equal either 0 or 1. A range of possible cluster numbers *K* between 2 and 10 are evaluated and the best *K* is determined by comparing the *empirical cumulative distribution (CDF)* of the resulting consensus matrices. To compare the clusterings the increase of CDF area *K <sub>delta</sub>* is evaluated and the *K* with the largest *K <sub>delta</sub>* is defined as best *K*.
 
 ## Input
 
@@ -44,7 +44,7 @@ Tarball including:
 	
 
 * `.txt` files
-	* `.bestclus`
+	* `.bestclus`: cluster labels and silhouette score for the best clustering
 	* `.cophenetic.coefficient`
 	* `.membership`
 	* `.params`
