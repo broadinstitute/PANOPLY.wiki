@@ -1,8 +1,8 @@
+
 # ```panoply_mo_nmf_pre```
 
 ## Description
-
-This module assembles the input for the ```panoply_mo_nmf``` module.
+This module assembles the input for the `panoply_mo_nmf` module.
 
 ## Input
 
@@ -12,12 +12,9 @@ Required inputs:
 
 Optional inputs (at least one needs to be specified):
 
-* ```prote_ome```: (`.gct` file) proteome data matrix
-* ```phospho_ome```: (`.gct` file) phosphoproteome data matrix
-* ```acetyl_ome```: (`.gct` file) acetylproteome data matrix
-* ```ubiquityl_ome```: (`.gct` file) ubiquitylproteome data matrix
-* ```rna_ome```: (`.gct` file) RNA data matric
-* ```cna_ome```: (`.gct` file) CNA data matrix
+* ```omes```: (Array[File]) array of normalized ome `.gct` files (excluding rna and cna files)
+* ```rna_ome```: (File) rna `.gct` file
+* ```cna_ome```: (File) cna `.gct` file
 
 ## Output
 

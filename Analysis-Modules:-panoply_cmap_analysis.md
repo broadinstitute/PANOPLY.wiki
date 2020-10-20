@@ -7,21 +7,36 @@
 
 Required inputs:
 
-* ```tarball```: (`.tar` file) 
-* ```subset_scores```: (Array[File])
+* ```CNAcorr_tarball```: (`.tar` file) 
+* ```subset_files```: (Array[File], default read from subset_list_file)
+* ```subset_list_file```: (File)
+* ```cmap_level5_data```: (File)
+* ```annotation_pathway_db```: (File)
+* ```subset_bucket```: (String)
+* ```n_permutations```: (Int)
+* ```yaml```: (File)
+
 
 Optional inputs:
 
-* ```cmap_config```: (File, default = '')
-* ```cmap_grp```: (String)
-* ```cmap_typ```: (String)
-* ```permutations```: (Int, default = 0)
-* ```permutation_scores```: (Array[File], default = '')
-* ```scores_dir```: (String, default = 'cmap-subset-scores')
-* ```cmap_group```: (String, default = 'all') value of cmap_grp if it is defined, else 'all'
-* ```cmap_type```: (String, default = 'pome') value of cmap_typ if it is defined, else 'pome'
-* ```permutation_dir```: (String, default = 'cmap-permutation-scores')
-* ```outFile``` (String, default = 'panoply_cmap-output.tar') output tar file name
+* ```group```: (String)
+* ```data_type```: (String)
+* ```cmap_enrichment_groups```: (File)
+* ```cna_threshold```: (Float)
+* ```cna_effects_threshold```: (Int)
+* ```min_sigevents```: (Int)
+* ```max_sigevents```: (Int)
+* ```top_N```: (Int)
+* ```fdr_pvalue```: (Float)
+* ```log_transform```: (String)
+* ```must_include_genes```: (String)
+* ```cis_fdr```: (String)
+* ```legacy_score```: (String)
+* ```rankpt_n```: (String)
+* ```mean_rankpt_threshold```: (Int)
+* ```cmap_fdr```: (Float)
+* ```alpha```: (String)
+
 
 ## Output
 
