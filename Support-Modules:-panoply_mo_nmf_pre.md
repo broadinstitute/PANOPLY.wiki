@@ -12,9 +12,9 @@ Required inputs:
 
 Optional inputs (at least one needs to be specified):
 
-* ```omes```: (Array[File]) array of normalized ome `.gct` files (excluding rna and cna files)
-* ```rna_ome```: (File) rna `.gct` file
-* ```cna_ome```: (File) cna `.gct` file
+* ```omes```: (Array[File]) array of normalized ome (proteome, phosphoproteome, ubiqitylome, and/or acetylome) data matrix `.gct` files (excluding rna and cna files)
+* ```rna_ome```: (`.gct` file) RNA data matrix
+* ```cna_ome```: (`.gct` file) CNA data matrix
 
 ## Output
 
