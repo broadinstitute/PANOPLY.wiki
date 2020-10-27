@@ -16,6 +16,8 @@ Require inputs:
 Optional inputs:
 
 * ```outFile	```: (String, default = 'panoply_cna_correlation-output.tar') name for output tar file
+* ```fdr_cna_corr```: (Float, default = 0.05) fdr cutoff value (default defined in `yaml` input)
+
 
 ## Output
 

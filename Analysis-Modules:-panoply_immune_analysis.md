@@ -14,13 +14,15 @@ Required inputs:
 * ```standalone```: (String) set to ```TRUE``` to run as a self-contained module; if ```TRUE``` the ```analysisDir``` input is required
 * ```yaml```: (`.yaml` file) parameters in `yaml` format
 
-
 Optional inputs:
 
 * ```analysisDir```: (String) name of analysis directory
 * ```groupsFile```: (`.csv` file) subset of sample annotations, providing classes for enrichment analysis
 * ```fdr```: (Float, default = 0.05) FDR cutoff value for significance in enrichment analysis
+* ```heatmapWidth```: (Int, default = 10) width of heatmap generated 
+* ```heatmapHeight```: (Int, default = 15) height of heatmap generated
 * ```outFile```: (String, default = 'panoply_immune_analysis-output.tar') name of output tar file
+
 
 
 ## Output

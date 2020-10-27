@@ -27,7 +27,6 @@ Required inputs:
 * ```n_permutations```: (Int) number of permutations to run for determining overall FDR 
 * ```yaml```: (File) parameters file in `yaml` format
 
-
 Optional inputs:
 
 * ```group```: (String, default = "all") filename prefix used for files created during CMAP analysis
@@ -44,7 +43,7 @@ Optional inputs:
 * ```cis_fdr```: (String, default = fdr_pvalue) FDR for cis-correlation significance level 
 * ```legacy_score```: (String, default = "FALSE") if TRUE, legacy connectivity score will be calculated (using mean rank points), with permutation FDR (see Description)
 * ```rankpt_n```: (String, default = 4) number of CMAP profiles to consider when calculating mean rank point (used only when `legacy_score` is `TRUE`)
-* ```mean_rankpt_threshold```: (Int=85) minimum value of mean rank point for gene signature to be considered enriched (used only when `legacy_score` is `TRUE`)
+* ```mean_rankpt_threshold```: (Int, default = 85) minimum value of mean rank point for gene signature to be considered enriched (used only when `legacy_score` is `TRUE`)
 * ```cmap_fdr```: (Float, default = 0.25) FDR threshold for Fisher test on outlier scores in order for gene to be considered a candidate driver
 * ```alpha```: (String, default = 0.05) p-value threshold for CMAP profile z-scores (see Description) and enrichments
 
