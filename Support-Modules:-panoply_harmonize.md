@@ -2,7 +2,7 @@
 
 ## Description
 
-This module harmonizes RNA, CNA, and proteome data to create gene-centric tables with samples as columns and genes as common rows.
+This module harmonizes RNA, CNA, and proteome data to create gene-centric tables with common samples as columns and common genes as rows.
 
 ## Input
 
@@ -18,38 +18,19 @@ Required inputs:
 Optional inputs:
 
 * ```analysisDir```: (String) name of analysis directory
-* ```subType```: (String)
 * ```pomeGeneIdCol```: (String, default = 'GeneSymbol') gene id column in proteome data
 * ```cnaGeneIdCol```: (String, default = 'id') gene id column in CNA expression data
 * ```rnaGeneIdCol```: (String, default = 'id') gene id column in RNA expression data
-* ```ndigits```: (Int, default = 5)
+* ```ndigits```: (Int, default = 5) number of decimal digits to use in output tables
 * ```na_max```: (Float, default = 0.7) maximum allowed NA values per protein/site/row; can be fraction.
-* ```sample_na_max```: (Float, default = 0.8) maximum allowed fraction of NA values per sample/column; pipeline error if violated.
-* ```min_numratio_fraction```: (Float, default = 0.25) fraction of samples in which min. numratio should be present to retain protein/phosphosite
-* ```nmiss_factor```: (Float, default = 0.5)
-* ```sd_filter_threshold```: (Float, default = 0.5) SD threshold for SD filtering
 * ```duplicate_gene_policy```: (String, default = 'maxvar')
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
-* ```organism```: (String, default = 'human')
-* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
-* ```dataDir```: (String, default = '/prot/proteomics/Projects/PGDAC/data')
 * ```outFile```: (String, default = 'panoply_harmonize-output.tar') name of output tar file
 
 ## Output
 
-Tarball including:
+Tarball including the following files in the `harmonized-data` subdirectory:
 
-* `.cls` files
-	* `Channel`
-	* `Experiment`
-	* `QC.status`
-	* `Subgroup`
-	* `cSubgroup`
-	* `normalization.center`
-	* `normalization`
-	* `normalization.scale`
-* `.csv` files
-	* `cna-matrix`
-	* `-matrix`
-	* `rna-matrix`
-	* `sample-info`
+* Harmonized data matrices for CNA (`cna-matrix.csv`), RNA (`rna-matrix.csv`) and proteome (`*-matrix.csv`) with samples (columns) and genes (rows) in identical order in all tables.
+* Matching sample annotation for samples included in the data matrices (`sample-info.csv`)
+* Class vectors files (`*.cls`) for all sample annotations

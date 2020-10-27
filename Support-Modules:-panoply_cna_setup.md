@@ -8,30 +8,20 @@ This module sets up directories and code for running CNA analysis.
 
 Required inputs:
 
-* ```tarball```: (`.tar` file) tarball from ```panoply_sampleqc```
+* ```tarball```: (`.tar` file) tarball from ```panoply_harmonize```
 * ```type```: (String) data type
 * ```yaml```: (`.yaml` file) master-parameters.yaml
 
 Optional inputs:
 
 * ```groupsFile```: (`.csv` file) subset of sample annotations
-* ```subType```: (String)
 * ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs for parallelism
-* ```minCnaN```: (Int, default = 5)
-* ```codeDir```: (String, default = '/prot/proteomics/Projects/PGDAC/src')
+* ```minCnaN```: (Int, default = 5) minimum number of samples required to perform CNA correlation analysis
 * ```outFile	```: (String, default = 'panoply_cna_setup-output.tar') name for output tar file
 
 ## Output
 
-Tarball including:
+Tarball including the following files in the `cna` subdirectory:
 
-* `.csv` files
-	* `all-cna-matrix`
-	* `all-[]ome-matrix`
-	* `all-rna-matrix`
-
-* `.txt` files
-	* `subgroups`
-
-* `.tsv` files
-	* `file_table`
+* Harmonized data matrices for CNA (`all-cna-matrix.csv`), RNA (`all-rna-matrix.csv`) and proteome (`all-pome-matrix.csv`) 
+* A text file `file_table.tsv` listing all the data matrix files

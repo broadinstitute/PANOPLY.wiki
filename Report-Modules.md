@@ -1,6 +1,6 @@
 # Description of PANOPLY Report Modules
 
-The following links provide documentation on each PANOPLY report module:
+PANOPLY Report Modules generate an interactive R markdown report rendered into HTML to summarize the results generated from the corresponding Analysis Module. The following links provide documentation on each PANOPLY report module:
 
 * [panoply_association_report](./Report-Modules%3A-panoply_association_report)
 * [panoply_blacksheep_report](./Report-Modules%3A-panoply_blacksheep_report)

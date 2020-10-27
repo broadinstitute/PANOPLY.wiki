@@ -14,6 +14,8 @@ The following links provide documentation on each PANOPLY analysis module:
 * [panoply_sampleqc](./Analysis-Modules%3A-panoply_sampleqc)
 * [panoply_ssgsea](./Analysis-Modules%3A-panoply_ssgsea)
 
+Each analysis module is run in its own (appropriately named) subdirectory that contains results and intermediate files generate during execution, along with code.
+
 The following runtime parameters apply to each task, they can be changed but have the following defaults unless otherwise specified:
 
 * ```memory```: (Int, default = 2) number of GB of memory
