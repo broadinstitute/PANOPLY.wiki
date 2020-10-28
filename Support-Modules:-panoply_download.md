@@ -1,6 +1,7 @@
 # ```panoply_download```
 
 ## Description
+Assembles the outputs from various analysis and report modules in the `panoply_main` pipeline into a coherent directory structure and creates two final output tarballs containing: (i) reports and relevant output tables/plots for all analysis modules and (ii) the complete results from the entire pipeline.
 
 ## Input
 
