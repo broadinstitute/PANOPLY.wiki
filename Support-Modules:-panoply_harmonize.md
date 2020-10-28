@@ -25,7 +25,7 @@ Optional inputs:
 * ```na_max```: (Float, default = 0.7) maximum allowed NA values per protein/site/row; can be fraction.
 * ```duplicate_gene_policy```: (String, default = 'maxvar')
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
-* ```outFile```: (String, default = 'panoply_harmonize-output.tar') name of output tar file
+
 
 ## Output
 

@@ -6,8 +6,8 @@ Performs final assembly of all pipeline analysis results and reports from `panop
 ## Input
 
 Required inputs: 
-* ```output_results_zip```: (String, default = "all_results.zip")
-* ```output_reports_zip```: (String, default = "all_reports.zip")
+* ```output_results_zip```: (String, default = "all_results.zip") results output `.zip` file name 
+* ```output_reports_zip```: (String, default = "all_reports.zip") reports output `.zip` file name
 
 Optional inputs:
 * ```main_full```: (Array[File]) array of full `.tar` results files from the panoply_main proteogenomic analysis 

@@ -31,7 +31,6 @@ Optional inputs:
 
 * ```analysisDir```: (String) name of analysis directory
 * ```groupsFile```: (`.csv` file) subset of sample annotations, providing classes for association analysis
-* ```subType```: (String) data subtype (deprecated, not used)
 * ```fdr_assoc```: (Float, default = 0.01) FDR cutoff value for significance
 * ```sample_na_max```: (Float, default = 0.8) maximum allowed fraction of NA values per sample/column; error if violated.
 * ```nmiss_factor```: (Float, default = 0.5) features (genes, proteins, PTM sites) with more than ```nmiss_factor``` fraction of NA values will be removed from the analysis
@@ -42,7 +41,6 @@ Optional inputs:
   - mean: mean of values in all rows (for each column/sample)
   - min: minimum of values in all rows (for each column/sample)
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
-* ```outFile```: (String, default = 'panoply_association-output.tar') name of output tar file
 
 
 ## Output

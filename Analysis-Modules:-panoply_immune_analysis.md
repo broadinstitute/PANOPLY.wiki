@@ -21,7 +21,7 @@ Optional inputs:
 * ```fdr```: (Float, default = 0.05) FDR cutoff value for significance in enrichment analysis
 * ```heatmapWidth```: (Int, default = 10) width of heatmap generated 
 * ```heatmapHeight```: (Int, default = 15) height of heatmap generated
-* ```outFile```: (String, default = 'panoply_immune_analysis-output.tar') name of output tar file
+
 
 
 

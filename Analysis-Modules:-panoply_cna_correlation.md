@@ -10,13 +10,11 @@ Require inputs:
 
 * ```tarball```: (`.tar` file) tarball from ```panoply_cna_setup```, containing harmonized data tables for CNA, RNA and protein/PTM
 * ```type```: (String) proteome data type 
-* ```fdr_cna_corr```: (Float) FDR p-value for determining significant cis- and trans-correlations
 * ```yaml```: (`.yaml` file) parameters file in `yaml` format
 
 Optional inputs:
 
-* ```outFile	```: (String, default = 'panoply_cna_correlation-output.tar') name for output tar file
-* ```fdr_cna_corr```: (Float, default = 0.05) fdr cutoff value (default defined in `yaml` input)
+* ```fdr_cna_corr```: (Float) FDR p-value for determining significant cis- and trans-correlations
 
 
 ## Output

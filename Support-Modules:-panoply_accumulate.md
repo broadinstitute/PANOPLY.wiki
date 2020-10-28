@@ -10,7 +10,6 @@ Required inputs:
 * ```module```: (String) panoply analysis module name (usually `panoply_association`)
 
 Optional inputs:
-* ```output_tar```: (String, default = 'panoply_contrasts.tar') name of output `.tar` file
 * ```analysisDir```: (String, default = 'input_tarball') name of analysis directory
 
 ## Output
