@@ -2,19 +2,19 @@
 
 ## Description
 
-This module creates an interactive R markdown report of the [panoply_rna_protein_correlation](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_rna_protein_correlation). The report provides:
+This module creates an interactive [R markdown](https://rmarkdown.rstudio.com/) report of the [panoply_rna_protein_correlation](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_rna_protein_correlation). The report provides:
 
 * Interactive histogram visualizing the distribution of gene-level RNA-protein correlation.
 
-* High-level summary table about the number total number of and significant correlations (FDR < `$fdr). 
+* High-level summary table about the number total number and number of significant correlations (FDR < `$fdr`). 
 
-* Interactitve correlation rank plot depicting the gene-level correlations ordered by rank.
+* Interactive correlation rank plot depicting gene-level correlations ordered by rank.
 
-* Table summarizing the top 10 most positivelu and negatively correlated protein/RNA pairs.
+* Table summarizing the top 10 most positively and negatively correlated protein/RNA pairs.
 
-* Bubble chart showing the sample-level RNA to protein correlations.
+* Bubble chart showing the sample-level RNA-protein correlations.
 
-The report  as histogram, 
+
 ## Input
 
 ### Required inputs:
@@ -33,4 +33,4 @@ The report  as histogram,
 
 ## Output
 
-* ```File```: (`.html' file) Interactive [RMarkown](https://rmarkdown.rstudio.com/) report.
+* ```File```: (`.html' file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.
