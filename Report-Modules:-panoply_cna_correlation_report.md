@@ -2,7 +2,13 @@
 
 ## Description
 
-This module creates an interactive R markdown report of the CNA correlation results. 
+This module creates an [R markdown](https://rmarkdown.rstudio.com/) report for the [panoply_cna_correlation](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_cna_correlation) module.
+
+The report provides:
+
+* A genome-wide heatmap depicting significant (FDR < `fdr`) _cis_ and _trans_ correlation between CNA-RNA and CNA-`type`.
+
+* A table providing a high level summary about the total number of genes that were used the analysis, number of significant genes (FDR < `fdr`), number of significant events (_cis_ + _trans_) and the number of significant _cis_ effects. 
 
 ## Input
 
@@ -10,10 +16,17 @@ Required inputs:
 
 * ```tarball```: (`.tar` file) tarball from ```panoply_cna_correlation```
 * ```config_yaml```: (`.yaml` file) master-parameters.yaml
-* ```label```: (String)
+* ```label```: (String) label used in the report title
 * ```type```: (String) data type
 * ```tmpDir```: (String) name of analysis directory
 
+
+### yaml-exclusive parameters:
+
+`panoply_cna_correlation_report`
+
+* ```fdr```: (Float, default=0.05)
+
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of ```panoply_cna_correlation```.
+* ```report```: (`.html` file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.
