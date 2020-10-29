@@ -11,6 +11,7 @@ Required inputs:
 
 Optional inputs:
 * ```analysisDir```: (String, default = 'input_tarball') name of analysis directory
+* ```output_tar```: (String, default = "panoply_contrasts.tar") output `.tar` file name
 
 ## Output
 Tarball containing results of `module` assembled into appropriate `gct` files for executing `panoply_ssgsea`.

@@ -19,6 +19,7 @@ Optional inputs:
 * ```rnaSDthreshold```: (Int, default = 1) for standard deviation variation filter; set to NA to disable
 * ```profilePlotTopN```: (Int, default = 25) plots showing RNA and protein levels across samples for the `topN` gene-protein pairs (sorted by correlation) are generated
 * ```analysisDir```: (String) name of analysis directory
+* ```outFile```: (String, default = "panoply_rna_protein_correlation-output.tar") output `.tar` file name
 
 ## Output
 

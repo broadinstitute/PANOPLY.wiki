@@ -17,6 +17,7 @@ Optional inputs:
 * ```groupsFile```: (`.csv` file) subset of sample annotations
 * ```peMaxDefault```: (Int, default = 250) default maximum processors/jobs for parallelism
 * ```minCnaN```: (Int, default = 5) minimum number of samples required to perform CNA correlation analysis
+* ```outFile```: (String, default = "panoply_cna_setup-output.tar") output `.tar` file name
 
 ## Output
 

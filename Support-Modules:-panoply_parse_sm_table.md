@@ -23,6 +23,7 @@ Optional inputs:
   - `iTRAQ4` (iTRAQ 4-plex with 117 as common reference)
 * ```speciesFilter```: (String, default = TRUE) enable species filtering to retain only human proteins
 * ```ndigits```: (Int, default = 5) number of decimal digits to use in output `gct` tables
+* ```outFile```: (String, default = "panoply_parse_sm_table-output.tar") output `.tar` file name
 
 ## Output
 

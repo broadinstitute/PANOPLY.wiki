@@ -15,6 +15,7 @@ Require inputs:
 Optional inputs:
 
 * ```fdr_cna_corr```: (Float) FDR p-value for determining significant cis- and trans-correlations
+* ```outFile```: (String, default = "panoply_cna_correlation-output.tar") output `.tar` file name
 
 
 ## Output

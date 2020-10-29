@@ -41,7 +41,7 @@ Optional inputs:
   - mean: mean of values in all rows (for each column/sample)
   - min: minimum of values in all rows (for each column/sample)
 * ```gene_id_col```: (String, default = 'geneSymbol') name of sample annotation column containing gene ids.
-
+* ```outFile```: (String, default = "panoply_association-output.tar") output `.tar` file name
 
 ## Output
 

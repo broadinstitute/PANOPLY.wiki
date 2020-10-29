@@ -49,6 +49,8 @@ Optional inputs:
 * ```minNumratioFraction```: (Float, default = 0.25) fraction of samples in which `minNumratio` should be present to retain protein/PTM site (primarily used for Spectrum Mill data)
 * ```sdFilterThreshold```: (Float, default = 0.5) standard deviation (SD) threshold for SD filtering; rows (proteins/PTM sites) with SD less than `sdFilterThreshold` are excluded from the filtered output table
 * ```geneIdCol```: (String, default = 'geneSymbol') name of (row) annotation column containing gene IDs.
+* ```outTar```: (String, default = "panoply_normalize_ms_data-output.tar") output `.tar` file name
+* ```outTable```: (String, default = "normalized_table-output.gct") output `.gct` normalized/filtered file name
 
 ## Output
 

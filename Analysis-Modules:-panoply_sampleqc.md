@@ -18,6 +18,7 @@ Required inputs:
 
 Optional inputs:
 * ```corThreshold```: (Float, default = 0.4) correlation threshold for filtering genes in RNA and protein data for co-clustering
+* ```outFile```: (String, default = "panoply_sampleqc-output.tar") output `.tar` file name
 
 ## Output
 

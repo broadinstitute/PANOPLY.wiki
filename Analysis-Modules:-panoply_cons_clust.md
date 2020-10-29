@@ -23,7 +23,7 @@ Optional inputs:
 * ```analysisDir```: (String) name of analysis directory
 * ```clustering_sd_threshold```: (Int, default = 2) threshold for filtering data before consensus clustering 
 * ```clustering_na_threshold```: (Float, default = 0.5) maximum fraction of missing values for clustering; rest are imputed
-* ```outFile```: (String, default = 'panoply_cluster-output.tar') name for output tar file
+* ```outFile```: (String, default = 'panoply_cluster-output.tar') name for output `.tar` file
 
 ## Output
 

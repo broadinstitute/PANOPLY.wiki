@@ -27,7 +27,7 @@ Optional inputs:
 * ```cna_threshold```: (Float, default = 0.3) copy number up/down threshold; copy number is considered UP regulated if > `cna_threshold` and DOWN regulated if < `-cna_threshold` 
 * ```log_transform```: (String, default = "FALSE") if TRUE, log2 transform input data
 * ```alpha```: (String, default = 0.05) p-value threshold for CMAP profile z-scores (see Description) and enrichments
-
+* ```outFile```: (String, default = "panoply_cmap-annotate-output.tar") output `.tar` file name
 
 ## Output
 Tarball with annotated CMAP analysis results. See [Analysis-Modules: panoply_cmap_analysis](./Analysis-Modules%3A-panoply_cmap_analysis) for details.
