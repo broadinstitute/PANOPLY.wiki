@@ -12,6 +12,7 @@ Required inputs:
 * ```label```: (String)
 * ```type```: (String) data type
 * ```tmpDir```: (String)
+* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'TRUE' normalization and filtering was applied in ```panoply_normalize_ms_data```, when 'FALSE' normalization and filtering are skipped  
 
 ## Output
 

@@ -37,7 +37,7 @@ Required inputs:
 
 Optional inputs:
 
-* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'true' normalization and filtering will be applied, when 'false' normalization and filtering are skipped
+* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'TRUE' normalization and filtering will be applied, when 'FALSE' normalization and filtering are skipped
 * ```normMethod```: (String, default = '2comp') normalization method; options are '2comp', 'median', 'mean'
 * ```altMethod```: (String, default = 'median') alternate normalization method for comparison with `normMethod`; filtered datasets not generated for the data normalized using `altMethod`
 * ```ndigits```: (Int, default = 5) number of decimal digits to use in output tables
