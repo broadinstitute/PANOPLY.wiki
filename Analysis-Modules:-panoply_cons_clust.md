@@ -8,7 +8,7 @@ To identify molecular features separating the *K* clusters, the clustering resul
 
 ## Input
 
-Required inputs:
+### Required inputs:
 
 * ```inputData```: (`.tar` file or `.gct` file) tarball from ```panoply_association``` or other PANOPLY module;\
 (`.gct` file) normalized/filtered input if ```standalone``` is ```TRUE```
@@ -17,7 +17,7 @@ Required inputs:
 * ```standalone```: (String) set to ```TRUE``` to run as a self-contained module;\
 if ```TRUE``` the ```analysisDir``` input is required
 
-Optional inputs:
+### Optional inputs:
 
 * ```groupsFile```: (`.csv` file) subset of sample annotations
 * ```analysisDir```: (String) name of analysis directory
@@ -27,7 +27,7 @@ Optional inputs:
 
 ## Output
 
-Tarball including:
+* ```outputs```: (File) tarball including:
 
 
 **Clustering results**

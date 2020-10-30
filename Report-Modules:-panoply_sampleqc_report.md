@@ -2,18 +2,24 @@
 
 ## Description
 
-This module creates an interactive R markdown report for the ```panoply_sampleqc``` module. [ESTIMATE](https://bioinformatics.mdanderson.org/public-software/estimate/) stromal, immune  and purity scores are visulaizes as boxplots. Pairwise cross-correlations of RNA, CNA and proteome data to detect potential sample swaps can be expored as interactive heatmaps created with the [MORPHEUS](https://software.broadinstitute.org/morpheus/) [R-package](https://github.com/cmap/morpheus.R). 
+This module creates an interactive [R Markdown](https://rmarkdown.rstudio.com/) report for the [panoply_sampleqc](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_sampleqc) module. 
+
+The report provides:
+
+* Interactive box-whisker plots visualizing the distributions of stromal, immune and tumor purity scores inferred by  [ESTIMATE](https://bioinformatics.mdanderson.org/public-software/estimate/) across data types.
+
+* Interactive heatmaps visualizing pairwise sample correlations between RNA, CNA and proteome data to expore potential sample swaps. Heatmaps are created with the [MORPHEUS](https://software.broadinstitute.org/morpheus/) [R-package](https://github.com/cmap/morpheus.R). 
 
 
 ## Input
 
-Required inputs:
+### Required inputs:
 
 * ```tarball```: (`.tar` file) tarball from ```panoply_sampleqc```
 * ```label```: (String) label
-* ```type```: (String) data type
-* ```tmpDir```: (String) name of analysis directory
+* ```type```: (String) data (-ome) type
+* ```tmpDir```: (String, default="tmp") name of directory used to extract the tarball
 
 ## Output
 
-Interactive report (`.html` file) describing and visualizing the results of ```panoply_sampleqc```.
+* ```report```: (`.html` file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.

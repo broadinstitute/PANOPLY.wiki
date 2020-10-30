@@ -2,7 +2,7 @@
 
 ## Description
 
-This module creates an [R markdown](https://rmarkdown.rstudio.com/) report for the [panoply_cna_correlation](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_cna_correlation) module.
+This module creates an [R Markdown](https://rmarkdown.rstudio.com/) report for the [panoply_cna_correlation](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules%3A-panoply_cna_correlation) module.
 
 The report provides:
 
@@ -17,7 +17,7 @@ The report provides:
 * ```tarball```: (`.tar` file) tarball from ```panoply_cna_correlation```
 * ```config_yaml```: (`.yaml` file) master-parameters.yaml
 * ```label```: (String) label used in the report title
-* ```type```: (String) data type
+* ```type```: (String) data (-ome) type
 * ```tmpDir```: (String, default="tmp") name of directory used to extract the tarball
 
 
@@ -25,8 +25,8 @@ The report provides:
 
 `panoply_cna_correlation_report`
 
-* ```fdr```: (Float, default=0.05)
+* ```fdr```: (Float, default = 0.05) FDR value used to define signifcance.
 
 ## Output
 
-* ```report```: (`.html` file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.
+* ```report```: (`.html` file) [R Markown](https://rmarkdown.rstudio.com/) report.

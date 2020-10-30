@@ -57,7 +57,7 @@ For more information about the GSEA method and MSigDB please visit http://softwa
 
 ## Output
 
-Tarball including:
+* ```results```: (`.tar.gz` file) tarball including:
 
 * `${output_prefix}-scores.gct`: GCT file with enrichment scores as data matrix (@mat)
 * `${output_prefix}-pvalues.gct`: GCT file with nominal p-values as data matrix (@mat)

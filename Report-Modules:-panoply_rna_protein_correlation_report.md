@@ -22,14 +22,14 @@ This module creates an interactive [R markdown](https://rmarkdown.rstudio.com/) 
 * ```tarball```: (`.tar` file) tarball from ```panoply_rna_protein_correlation```
 * ```config_yaml```: (`.yaml` file) master-parameters.yaml
 * ```label```: (String) label used in the report title
-* ```type```: (String) data type
-* ```tmpDir```: (String) name of analysis directory
+* ```type```: (String) data (-ome) type
+* ```tmpDir```: (String, default="tmp") name of directory used to extract the tarball
 
 ### yaml-exclusive parameters:
 
 `panoply_rna_protein_correlation_report`
 
-* ```fdr```: (Float, default=0.05)
+* ```fdr```: (Float, default = 0.05) FDR value used to define signifcance.
 
 ## Output
 
