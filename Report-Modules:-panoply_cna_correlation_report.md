@@ -12,13 +12,13 @@ The report provides:
 
 ## Input
 
-Required inputs:
+### Required inputs:
 
 * ```tarball```: (`.tar` file) tarball from ```panoply_cna_correlation```
 * ```config_yaml```: (`.yaml` file) master-parameters.yaml
 * ```label```: (String) label used in the report title
 * ```type```: (String) data type
-* ```tmpDir```: (String) name of analysis directory
+* ```tmpDir```: (String, default="tmp") name of directory used to extract the tarball
 
 
 ### yaml-exclusive parameters:
