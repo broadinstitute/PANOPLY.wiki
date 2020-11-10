@@ -29,15 +29,15 @@ The module also creates
 
 Required inputs:
 
-* ```inputData```: (`.tar` file) tarball from ```panoply_parse_sm_table``` or un-normalized input data in `gct` format (when `standalone` is `TRUE`)
+* ```inputData```: (`.tar` file) tarball from ```panoply_parse_sm_table``` or un-normalized input data in `gct` format (when `standalone` is `true`)
 * ```type```: (String) proteomics data type
-* ```standalone```: (String) set to ```TRUE``` to run as a self-contained module; if ```TRUE``` the ```analysisDir``` input is required
+* ```standalone```: (String) set to ```true``` to run as a self-contained module; if ```true``` the ```analysisDir``` input is required
 * ```yaml```: (`.yaml` file) parameters in `yaml` format
 * ```analysisDir```: (String) name of analysis directory
 
 Optional inputs:
 
-* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'TRUE' normalization and filtering will be applied, when 'FALSE' normalization and filtering are skipped
+* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'true' normalization and filtering will be applied, when 'false' normalization and filtering are skipped
 * ```normMethod```: (String, default = '2comp') normalization method; options are '2comp', 'median', 'mean'
 * ```altMethod```: (String, default = 'median') alternate normalization method for comparison with `normMethod`; filtered datasets not generated for the data normalized using `altMethod`
 * ```ndigits```: (Int, default = 5) number of decimal digits to use in output tables

@@ -22,7 +22,7 @@ The report provides:
 * ```label```: (String) label used in the report title
 * ```type```: (String) data type
 * ```tmpDir```: (String, default="tmp") name of directory used to extract the tarball
-* ```normalizeProteomics```: (String, default chosen in startup notebook) when 'TRUE' normalization and filtering was applied in ```panoply_normalize_ms_data```, when 'FALSE' normalization and filtering are skipped  
+* ```yaml```: (File) updated yaml parameter file output from ```panoply_normalize_ms_data``` which indicates if normalization was performed
 
 ## Output
 
