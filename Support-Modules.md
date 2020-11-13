@@ -8,7 +8,6 @@ The following links provide documentation on each PANOPLY supporting module:
 * [panoply_download](./Support-Modules%3A-panoply_download)
 * [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
 * [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
-* [panoply_parse_sm_table](./Support-Modules%3A-panoply_parse_sm_table)
 * [panoply_unified_assemble_results](./Support-Modules%3A-panoply_unified_assemble_results)
 
 The following runtime parameters apply to each task, they can be changed but have the following defaults unless otherwise specified:
