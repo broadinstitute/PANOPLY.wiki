@@ -1,6 +1,6 @@
-# Description of PANOPLY support modules
+# Description of PANOPLY Support Modules
 
-The following links provide documentation on each PANOPLY supporting module:
+The following links provide documentation on each PANOPLY Support Module:
 
 * [panoply_accumulate](./Support-Modules%3A-panoply_accumulate)
 * [panoply_cmap_annotate](./Support-Modules%3A-panoply_cmap_annotate)

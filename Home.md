@@ -28,11 +28,11 @@ Input data consists of a **ZIP** compressed file containing *at least one proteo
 
 
 ## Documentation
-#### === Under Active Development ===
 
-PANOPLY modules are grouped into `Analysis`, `Report` and `Support` categories. There is also documentation on navigating results. In addition, a step-by-step tutorial is included. The documentation main pages are listed below, and can also be accessed using the sidebar for this Wiki.
+PANOPLY modules are grouped into `Data Preparation`, `Data Analysis`, `Report` and `Support` categories. There is also documentation on navigating results. In addition, a step-by-step tutorial is included. The documentation main pages are listed below, and can also be accessed using the sidebar for this Wiki.
 
-* [Analysis Modules](https://github.com/broadinstitute/PANOPLY/wiki/Analysis-Modules)
+* [Data Preparation Modules](https://github.com/broadinstitute/PANOPLY/wiki/Data-Preparation-Modules)
+* [Data Analysis Modules](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules)
 * [Report Modules](https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules)
 * [Support Modules](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules)
 * [Navigating Results](https://github.com/broadinstitute/PANOPLY/wiki/Navigating-Results)
