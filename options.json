@@ -9,7 +9,8 @@
     "order": [
       "Home.md",
       "PANOPLY-Tutorial.md",
-      "Analysis-Modules.md",
+      "Data-Preparation-Modules.md",
+      "Data-Analysis-Modules.md",
       "Report-Modules.md",
       "Support-Modules.md",
       "Navigating-Results.md",

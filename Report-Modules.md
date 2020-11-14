@@ -7,6 +7,7 @@ PANOPLY Report Modules generate an interactive R markdown report rendered into H
 * [panoply_cna_correlation_report](./Report-Modules%3A-panoply_cna_correlation_report)
 * [panoply_cons_clust_report](./Report-Modules%3A-panoply_cons_clust_report)
 * [panoply_immune_analysis_report](./Report-Modules%3A-panoply_immune_analysis_report)
+* [panoply_mo_nmf_report](./Report-Modules%3A-panoply_mo_nmf_report)
 * [panoply_normalize_ms_data_report](./Report-Modules%3A-panoply_normalize_ms_data_report)
 * [panoply_rna_protein_correlation_report](./Report-Modules%3A-panoply_rna_protein_correlation_report)
 * [panoply_sampleqc_report](./Report-Modules%3A-panoply_sampleqc_report)
