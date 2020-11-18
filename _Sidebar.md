@@ -3,6 +3,8 @@
   * [Pipelines](./Pipelines)
     * [panoply_main](./Pipelines%3A-panoply_main)
     * [panoply_unified_workflow](./Pipelines%3A-panoply_unified_workflow)
+    * [panoply_main_proteome](./Pipelines%3A-panoply_main_proteome)
+    * [panoply_main_phosphoproteome](./Pipelines%3A-panoply_main_phosphoproteome)
   * [Data Preparation Modules](./Data-Preparation-Modules)
     * [panoply_normalize_ms_data](./Data-Preparation-Modules%3A-panoply_normalize_ms_data)
     * [panoply_parse_sm_table](./Data-Preparation-Modules%3A-panoply_parse_sm_table)

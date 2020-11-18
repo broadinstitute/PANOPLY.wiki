@@ -16,6 +16,7 @@ This pipeline executes the following modules and pipelines:
 ## Input
 
 Required inputs:
+
 * ```yaml```: (`.yaml` file) parameters in `yaml` format
 * ```job_id```: (String) An identifier name given to the job
 * ```run_ptmsea```: please see `run_ptmsea` input parameter in [panoply_main](./Pipelines%3A-panoply_main)
@@ -23,16 +24,17 @@ Required inputs:
 * ```rna_data```: (`.gct` file, default = this.rna_v3_ss) Input rna data matrix
 * ```cna_data```: (`.gct` file, default = this.cna_ss) Input cna data matrix
 
-Optional inputs:
-* ```prote_ome```: (`.gct` file) proteome data matrix
-* ```phospho_ome```: (`.gct` file) phosphoproteome data matrix
-* ```acetyl_ome```: (`.gct` file) acetylome data matrix
-* ```ubiquityl_ome```: (`.gct` file) ubiquitylome data matrix
+Optional inputs (at least one *must* be specified):
+
+* ```prote_ome```: (`.gct` file, default = this.proteome_ss) proteome data matrix
+* ```phospho_ome```: (`.gct` file, default = this.phosphoproteome_ss) phosphoproteome data matrix
+* ```acetyl_ome```: (`.gct` file, default = this.acetylome_ss) acetylome data matrix
+* ```ubiquityl_ome```: (`.gct` file, default = this.ubiquitylome_ss) ubiquitylome data matrix
 
 ## Output
 This pipeline outputs two `.zip	` files:
 
-* `all_results.zip` 
+1. `all_results.zip` 
 This file contains complete results from all pipelines and modules run. The directory structure and results are formatted as follows:
 
 * `results`:
@@ -41,7 +43,7 @@ This file contains complete results from all pipelines and modules run. The dire
 	- `mo-nmf`: contains results from [panoply_mo_nmf](./Data-Analysis-Modules%3A-panoply_mo_nmf)
 	- `immune_analysis`: contains results from [panoply_immune_analysis](./Data-Analysis-Modules%3A-panoply_immune_analysis)
 
-* `all_reports.zip`
+2. `all_reports.zip`
 This file contains all reports produced from every pipeline and module run. The directory structure for this file is formatted as follows:
 
 * `reports`:
