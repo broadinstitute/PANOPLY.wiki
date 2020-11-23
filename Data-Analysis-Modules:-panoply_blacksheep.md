@@ -6,6 +6,8 @@ This module utilizes the BlackSheep algorithm for differential extreme value ana
 
 Using the [blacksheepr package](https://www.bioconductor.org/packages/release/bioc/html/blacksheepr.html), outliers are first identified within each feature (row) as those values more than 1.5 * IQR above (for positive outliers) or below (for negative outliers) the median across the feature. The workflow stops here if no ```groups_file``` is provided. If a ```groups_file``` is provided, features are aggregated into their parent gene symbol, and both the number and fraction of features that are outliers in each gene are tabulated for each sample. Enrichment analysis using Fisher's Exact Test is then performed to identify genes enriched for outliers within each annotation group provided in the ```groups_file```. To avoid one or a small number of strong samples driving the enrichment analysis, genes are filtered out if their fraction of samples containing outliers in a given group is below a minimum value (default = 0.3). Finally, heatmaps visualizing the fraction of outliers within each significantly enriched gene are produced. 
 
+Note: This module currently does not work on ```groups_file``` annotations that contain NA or empty data values.
+
 ## Input
 
 Required inputs:
@@ -18,7 +20,7 @@ Optional inputs:
 
 * ```apply_filtering```: (Boolean, default = FALSE) flag for filtering the data table. If FALSE, no filtering will occur and outlier results for all gene symbols will be output. If TRUE, data table will be filtered according to ```identifiers_file```.
 * ```identifiers_file```: (`.txt` file, default = NULL) used in combination with ```apply_filtering``` = TRUE, this is an option to supply a list of gene symbols for filtering the data table. If no file is provided, a list of kinases included in the module will be used for filtering. If a text file is supplied, it will be used for filtering. Gene symbols should be separated by new lines in the user-provided text file.
-* ```groups_file```: (`.csv` file, default = NULL) subset of sample annotations to be used for calculating enrichment of outliers in these groups. If no groups file is provided, enrichment analysis will not be performed and only outlier counts will be output. 
+* ```groups_file```: (`.csv` file, default = NULL) subset of sample annotations to be used for calculating enrichment of outliers in these groups. If no groups file is provided, enrichment analysis will not be performed and only outlier counts will be output. Please note that this module currently does not work on annotations that contain NA or empty data values.
 * ```fraction_samples_cutoff```: (Float, default = 0.3) value for minimum fraction of samples containing outliers in a given group.
 * ```fdr_value```: (Float, default = 0.05) FDR value cutoff to be considered significant
 
