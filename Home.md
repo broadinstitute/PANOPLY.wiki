@@ -16,8 +16,11 @@ Documentation and Tutorial can be found in the **Sidebar**.
 Input data consists of a **ZIP** compressed file containing the following data tables:
 
 ##### Required:
-* At least **one proteomics dataset** (global proteome, phosphoproteome, acetylome, ubiquitylome) --- after database searching and quantification;
-* Genomics data --- CNA and RNA data (both are required), normalized and filtered as needed;
+* Datasets for [*preconfigured piplelines*](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_0):
+    - At least **one proteomics dataset** (global proteome, phosphoproteome, acetylome, ubiquitylome) --- after database searching and quantification;
+    - Genomics data --- CNA and RNA data (both are required), normalized and filtered as needed;
+* Dataset(s) for running [*individual analysis modules*](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Modules_v1_0):
+    - At least **one dataset**: either proteomics (global proteome, phosphoproteome, acetylome, ubiquitylome--after database searching and quantification) or genomics (RNA, CNA--normalized and filtered as needed) data;
 * `Annotation` table with at least `Sample.ID` and `Type` columns, in addition to an arbitrary number of annotations for the samples.
 
 ##### Optional:
