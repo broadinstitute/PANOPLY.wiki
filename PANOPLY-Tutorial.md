@@ -6,7 +6,7 @@ This PANOPLY tutorial provides a tour of how to use the PANOPLY proteogenomic da
 
 ## 1. Requirements
 1. To run PANOPLY, you need a Terra account. To create an account follow the steps [here](https://support.terra.bio/hc/en-us/articles/360034677651-Account-setup-and-exploring-Terra). 
-2. Once you have an account, you need to create a [cloud billing account and project](https://support.terra.bio/hc/en-us/articles/360026182251-How-to-set-up-billing-in-Terra). The free credits program previously available has been suspended. Please follow  `Set up billing in Terra from scratch - in three steps` to set up your billing account.
+2. Once you have an account, you need to create a [cloud billing account and project](https://support.terra.bio/hc/en-us/articles/360026182251-How-to-set-up-billing-in-Terra). Here, you will find step-by-step instructions to set up billing, including a free credits program for new users to try out Terra with $300 in Google Cloud credits.
 
 ## 2. Clone PANOPLY production workspace
 Clone the Terra production workspace at [PANOPLY_Production_Pipelines_v1_0](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_0).
