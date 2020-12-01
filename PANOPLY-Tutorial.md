@@ -63,8 +63,8 @@ $$ Enter uploaded zip file name (test.zip): tutorial-brca-input.zip
 .. brca-retrospective-v5.0-rnaseq-data.gct: 5
 .. brca-retrospective-v5.0-groups.csv: 8
 .. brca-retrospective-v5.0-sample-annotation.csv: 7
-.. brca-retrospective-v5.0-parameters.yml: 9
-.. c2.all.v6.2.symbols.gmt: 11
+.. master-parameters_tutorial.yaml: 9
+.. msigdb_v7.0_h.all.v7.0.symbols.gmt: 11
 Does proteomics data need normalization? (y/n): n
 
 ============================
