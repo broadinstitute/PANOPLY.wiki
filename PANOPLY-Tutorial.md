@@ -30,7 +30,7 @@ Once the notebook is open, click on the `EDIT` button on top to start the Cloud 
 
 ![*Figure 5.* Cloud Environment Popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-env.png)
 
-Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Application Configuration` pull-down menu. Enter `broadcptac/panda:latest` in the `Container image` text box:
+Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Application Configuration` pull-down menu. Enter `broadcptac/panda:1_0` in the `Container image` text box:
 
 ![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker.png)
 
@@ -40,7 +40,7 @@ Then click `NEXT`. Click `CREATE` when the Unverified Docker image` page shows u
 
 ```
 source( "/panda/build-config.r" )
-panda_initialize()
+panda_initialize("pipelines")
 ```
 
 * The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in `Upload ZIP file to workspace bucket`.
@@ -102,7 +102,7 @@ Groups file already present. Keep it? (y/n): y
 ============================
 ```
 
-* Run 
+* Skip down to the **Sample Sets** section and run 
 ```
 panda_sample_subsets()
 ```
