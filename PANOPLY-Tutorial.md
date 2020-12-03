@@ -34,7 +34,7 @@ Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Applica
 
 ![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker.png)
 
-Then click `NEXT`. Click `CREATE` when the Unverified Docker image` page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. The notebook 
+Then click `NEXT`. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
 
 * Run the initialization code section by choosing `Cell -> Run Cells` or hitting `Shift-ENTER`.:
 
@@ -43,7 +43,7 @@ source( "/panda/build-config.r" )
 panda_initialize("pipelines")
 ```
 
-* The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in `Upload ZIP file to workspace bucket`.
+* The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in the `Upload ZIP file to workspace bucket` section of the notebook.
 
 * Run 
 ```
@@ -154,7 +154,7 @@ Click `SELECT DATA` under `Step 2` and select the `all` sample_set:
 
 ![*Figure 10.* Choosing data to run the `panoply_main` workflow on](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/select-data.png)
 
-Click `OK` on the `Select Data` screen to return to the `panoply_main` workflow. Click `SAVE` to save your choices, at which point the `RUN ANALYSIS` button will be enabled. Note that all the required and optional input for the workflow are automatically filled in, and linked to appropriate data files in the Google bucket via columns in the data table. 
+Click `OK` on the `Select Data` screen to return to the `panoply_main_proteome` workflow. Click `SAVE` to save your choices, at which point the `RUN ANALYSIS` button will be enabled. Note that all the required and optional input for the workflow are automatically filled in, and linked to appropriate data files in the Google bucket via columns in the data table. 
 
 Start the workflow by clicking the `RUN ANALYSIS` button, and confirm launch by clicking the `LAUNCH` button on the popup:
 
