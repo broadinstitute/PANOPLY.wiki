@@ -192,8 +192,8 @@ The time and cost can vary depending on runtime conditions, pre-emption of runni
 
 <font size="-1">
 
-| Item                             |             | Approx. Time (Range)| Approx. Cost (Range)|
-|----------------------------------|-------------|:------------------:|:------------------:|
+| Item                     |             |Approx. Time (Range)|Approx. Cost (Range)|
+|--------------------------|-------------|:------------------:|:------------------:|
 | Startup Notebook to prepare workspace (`panda`) | | 45 min <br />(30-60 min) | $1 <br />($0-$1) |
 | Main pipeline for proteome data (`panoply_main`) | | 3.5 hr <br />(3-4 hr) | $2 <br />($1-$5) |
 | Unified pipeline for proteome+PTM, including NMF multi-omics clustering and CMAP analysis (`panoply_unified_workflow`) |||
