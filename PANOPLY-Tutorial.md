@@ -191,7 +191,7 @@ The table below summarizes expected time and cost for running various components
 The time and cost can vary depending on runtime conditions, pre-emption of running jobs, and parameter settings. For example, increasing the number of random permutations for multi-omics NMF clusters (`panoply_mo_nmf`) or CMAP analysis (`panoply_cmap_analysis`) will result in proportional increase in cost and time. Terra also includes a caching mechanism that reuses results for modules with no changes (to the module and input data/parameters). Enabling call caching can result in significant cost and time savings when only a few modules in a pipeline need to be rerun. In addition, Terra dispatches modules in parallel -- modules with input data available are run in parallel. This reduces total pipeline run time when compared to the cumulative time needed to run all modules.
 
 | Item                             |             | Approx. Time (Range)| Approx. Cost (Range)|
-|----------------------------------+-------------+------------------+------------------|
+|----------------------------------|-------------|------------------|------------------|
 | Startup Notebook to prepare workspace (`panda`) | | 45 min (30-60 min) | $1 ($0-$1) |
 | Main pipeline for proteome data (`panoply_main`) | | 3.5 hours (3-4 hours) | $2 ($1-$5) |
 | Unified pipeline for proteome+PTM, including NMF multi-omics clustering and CMAP analysis (`panoply_unified_workflow`) |||
