@@ -190,18 +190,20 @@ The table below summarizes expected time and cost for running various components
 
 The time and cost can vary depending on runtime conditions, pre-emption of running jobs, and parameter settings. For example, increasing the number of random permutations for multi-omics NMF clusters (`panoply_mo_nmf`) or CMAP analysis (`panoply_cmap_analysis`) will result in proportional increase in cost and time. Terra also includes a caching mechanism that reuses results for modules with no changes (to the module and input data/parameters). Enabling call caching can result in significant cost and time savings when only a few modules in a pipeline need to be rerun. In addition, Terra dispatches modules in parallel -- modules with input data available are run in parallel. This reduces total pipeline run time when compared to the cumulative time needed to run all modules.
 
+<font size="-1">
+
 | Item                             |             | Approx. Time (Range)| Approx. Cost (Range)|
 |----------------------------------|-------------|------------------|------------------|
-| Startup Notebook to prepare workspace (`panda`) | | 45 min (30-60 min) | $1 ($0-$1) |
-| Main pipeline for proteome data (`panoply_main`) | | 3.5 hours (3-4 hours) | $2 ($1-$5) |
+| Startup Notebook to prepare workspace (`panda`) | | 45 min <br />(30-60 min) | $1 <br />($0-$1) |
+| Main pipeline for proteome data (`panoply_main`) | | 3.5 hr <br />(3-4 hr) | $2 <br />($1-$5) |
 | Unified pipeline for proteome+PTM, including NMF multi-omics clustering and CMAP analysis (`panoply_unified_workflow`) |||
-| |Total | 9.5 hours (8-10 hours) | $55 ($50-$75) |
-| | Main pipeline on proteome+PTM (`panoply_main`) | 4.5 hours (3-5 hours) | $5 ($1-$10) |
-| | Multi-omics NMF clustering (`panoply_mo_nmf`) | 4 hours (3-4 hours) | $25 ($15-$50) | 
-| | CMAP analysis (`panoply_cmap_analysis`) | 3 hours (2-3 hours) | $25 ($15-$50) |
+| |Total | 9.5 hr <br />(8-10 hr) | $55 <br />($50-$75) |
+| | Main pipeline on proteome+PTM (`panoply_main`) | 4.5 hr <br />(3-5 hr) | $5 <br />($1-$10) |
+| | Multi-omics NMF clustering (`panoply_mo_nmf`) | 4 hr <br />(3-4 hr) | $25 <br />($15-$50) | 
+| | CMAP analysis (`panoply_cmap_analysis`) | 3 hr <br />(2-3 hr) | $25 <br />($15-$50) |
 | Storage for input data + results of pipeline runs (~15 GB) | | | $2-$3 / month |
 
-
+</font>
 
 ### References
 
