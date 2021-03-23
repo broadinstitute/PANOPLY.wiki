@@ -199,7 +199,7 @@ The time and cost can vary depending on runtime conditions, pre-emption of runni
 | |Main pipeline on proteome+PTM (`panoply_main`) | 4.5 hr <br />(3-5 hr) | $5 <br />($1-$10) |
 | |Multi-omics NMF clustering (`panoply_mo_nmf`) | 4 hr <br />(3-4 hr) | $25 <br />($15-$50) | 
 | |CMAP analysis (`panoply_cmap_analysis`) | 3 hr <br />(2-3 hr) | $25 <br />($15-$50) |
-| Storage for input data + results of pipeline runs (~15 GB) | | | $2-$3 / month |
+| Storage for input data + results of pipeline runs (~15 GB total) | | | $2-$3 / month |
 
 
 ### References
