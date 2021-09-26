@@ -35,7 +35,7 @@ To test for overrepresentation of categorial variables defined under `group.cols
 
 ### Required inputs:
 
-* ```tar_file```: (`.tar` file) Contains all data tables in GCT v1.3 format as well as a ```.tsv``` file ```nmf.conf``` with no header line and two columns: first column contains the data type (e.g. prot, pSTY, CNV) whereas the seconf column contaons the filenae of the respective GCT file.
+* ```tar_file```: (`.tar` file) Contains all data tables in GCT v1.3 format as well as a ```.tsv``` file ```nmf.conf``` with no header line and two columns: first column contains the data type (e.g. prot, pSTY, CNV) whereas the second column contains the filename of the respective GCT file.
 * ```yaml_file```: (`.yaml` file) master-parameters.yaml
 * ```gene_set_database```: (`.gmt` file) gene set database
 * ```label```: (String) label
