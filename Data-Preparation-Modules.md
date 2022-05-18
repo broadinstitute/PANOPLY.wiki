@@ -3,6 +3,7 @@
 The following links provide documentation on each PANOPLY Data Preparation Module:
 
 * [panoply_normalize_ms_data](./Data-Preparation-Modules%3A-panoply_normalize_ms_data)
+* [panoply_ptm_normalization](./Data-Preparation-Modules%3A-panoply_ptm_normalization)
 * [panoply_parse_sm_table](./Data-Preparation-Modules%3A-panoply_parse_sm_table)
 * [panoply_sampleqc](./Data-Preparation-Modules%3A-panoply_sampleqc)
 
