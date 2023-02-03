@@ -8,12 +8,13 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 * [panoply_cna_correlation](./Data-Analysis-Modules%3A-panoply_cna_correlation)
 * [panoply_cons_clust](./Data-Analysis-Modules%3A-panoply_cons_clust)
 * [panoply_immune_analysis](./Data-Analysis-Modules%3A-panoply_immune_analysis)
+* [panoply_mimp](./Data-Analysis-Modules%3A-panoply_mimp)
 * [panoply_mo_nmf](./Data-Analysis-Modules%3A-panoply_mo_nmf)
+* [panoply_quilts](./Data-Analysis-Modules%3A-panoply_quilts)
 * [panoply_rna_protein_correlation](./Data-Analysis-Modules%3A-panoply_rna_protein_correlation)
 * [panoply_so_nmf](./Data-Analysis-Modules%3A-panoply_so_nmf)
 * [panoply_so_nmf_sankey](./Data-Analysis-Modules%3A-panoply_so_nmf_sankey)
 * [panoply_ssgsea](./Data-Analysis-Modules%3A-panoply_ssgsea)
-* [panoply_quilts](./Data-Analysis-Modules%3A-panoply_quilts)
 
 Each data analysis module is run in its own (appropriately named) subdirectory that contains results and intermediate files generate during execution, along with code.
 
