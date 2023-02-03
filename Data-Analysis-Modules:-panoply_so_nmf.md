@@ -28,7 +28,7 @@ The workflow consists of five modules:
 | ----------------------- | ---------------------------------------------------------------- |
 | [<code>panoply_so_nmf_pre</code>](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules%3A-panoply_so_nmf_pre)    |   filtering of GCT input and creation of a single <code>.tar</code>-file |
 | [<code>panoply_mo_nmf</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf)         |   multi-omics NMF and functional chracterization of derived clusters |
-| [<code>panoply_so_nmf_assemble_drivers</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_so_nmf_assemble_drivers)         |   concatenates driver-genes for each cluster into a single GCT |
+| [<code>panoply_so_nmf_assemble_drivers</code>](https://github.com/broadinstitute/PANOPLY/wiki//Support-Modules%3A-panoply_so_nmf_assemble_drivers)         |   concatenates driver-genes for each cluster into a single GCT |
 | [<code>panoply_mo_nmf_report</code>](https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules%3A-panoply_mo_nmf_report)   |   RMarkown report for `panoply_mo_nmf` |
 | [<code>panoply_ssgsea</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_ssgsea)          |   single sample Gene Set Enrichment Analysis applied to derived clusters  |
 | [<code>panoply_ssgsea_report</code>](https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules%3A-panoply_ssgsea_report)   |   RMarkown report for `panoply_ssgsea` |
