@@ -22,7 +22,7 @@ The workflow consists of three modules:
 PANOPLY workflow to perform unsupervised non-negative matrix factorization (NMF)-based clustering on a *single* -ome. The workflow expects a data matrix (in [GCT format](https://clue.io/connectopedia/gct_format) derived from the same samples (columns) with consistent sample identifers and imported into a Terra workspace by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook)).
 
 
-The workflow consists of five modules: 
+The workflow consists of six modules: 
 
 | module                    | description
 | ----------------------- | ---------------------------------------------------------------- |
@@ -85,7 +85,7 @@ To test for overrepresentation of categorical variables defined under `group.col
 
 ### Assembly of Driver Features
 
-Module(s): [<code>panoply_so_nmf_assemble_drivers</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_so_nmf_assemble_drivers)
+Module(s): [<code>panoply_so_nmf_assemble_drivers</code>](https://github.com/broadinstitute/PANOPLY/wiki//Support-Modules%3A-panoply_so_nmf_assemble_drivers)
 
 For each cluster, NMF extracts driver-features into a ```*_data_matrix_C*_n*.gct``` file. The ```panoply_so_nmf_assemble_drivers``` module concatenates these driver-features into a single GCT file. This file can be used as an alternative method of balancing the number of features in each single-ome input to multi-omic clustering.
 
@@ -102,10 +102,10 @@ For each cluster, NMF extracts driver-features into a ```*_data_matrix_C*_n*.gct
 * ```cna_ome```: (`cna-aggregate.gct`)  CNA data natrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook)
 * ```rna_ome```: (`rna-aggregate.gct`) RNA data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook)
 * ```prote_ome```: (`proteome-aggregate.gct`) Proteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
-* ```phospho_ome```: (`phosphoproteome-aggregate.gct`) Proteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
-* ```acetyl_ome```: (`acetylproteome-aggregate.gct`) Proteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
-* ```ubiquityl_ome```: (`ubiquitylproteome-aggregate.gct`) Proteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
-* ```nglyco_ome```: (`glycoproteome-aggregate.gct`) Proteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
+* ```phospho_ome```: (`phosphoproteome-aggregate.gct`) Phosphoproteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
+* ```acetyl_ome```: (`acetylproteome-aggregate.gct`) Acetylome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
+* ```ubiquityl_ome```: (`ubiquitylproteome-aggregate.gct`) Ubiquitylome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
+* ```nglyco_ome```: (`glycoproteome-aggregate.gct`) N-glycoproteome data matrix created by the [PANOPLY startup notebook](https://github.com/broadinstitute/PANOPLY/wiki/PANOPLY-Tutorial#3-run-panoply-startup-notebook).
 
 ### Optional inputs:
 * ```multiomic_nmf_tar```: (`.tar` file)  Tar file output of [multi-omics NMF-based clustering](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf), for comparison to single-ome NMF clustering results in [<code>panoply_so_nmf_sankey_workflow</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_so_nmf_sankey)

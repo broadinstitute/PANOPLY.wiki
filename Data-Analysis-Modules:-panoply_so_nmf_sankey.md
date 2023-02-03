@@ -4,7 +4,7 @@
 
 PANOPLY workflow to compare results of unsupervised non-negative matrix factorization (NMF)-based clustering, on a group of single -ome datasets. Creates sankey diagrams comparing the sample-composition of clusters, bewteen each single-ome NMF result. Can optionally take the results of multi-omics clustering, to compare the sample-composition of clusters using features from *all* -omes, to clusters using features from a single-ome.
 
-The workflow expects the tarred output of [<code>panoply_so_nmf_assemble_results</code>](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules%3A-panoply_so_nmf_assemble_results). The workflow can optionally take the tarred output of [multi-omics NMF-based clustering](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf), for comparison to single-ome results.
+The workflow expects the tarred output of [<code>panoply_so_nmf_assemble_results</code>](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules%3A-panoply_so_nmf_assemble_results). The workflow can optionally take the tarred output of [multi-omics NMF-based clustering](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf), for comparison between single-omic and multi-omic results.
 
 
 The workflow consists of two modules: 
