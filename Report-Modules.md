@@ -11,6 +11,7 @@ PANOPLY Report Modules generate an interactive R markdown report rendered into H
 * [panoply_normalize_ms_data_report](./Report-Modules%3A-panoply_normalize_ms_data_report)
 * [panoply_rna_protein_correlation_report](./Report-Modules%3A-panoply_rna_protein_correlation_report)
 * [panoply_sampleqc_report](./Report-Modules%3A-panoply_sampleqc_report)
+* [panoply_so_nmf_sankey_report](./Report-Modules%3A-panoply_so_nmf_sankey_report)
 * [panoply_ssgsea_report](./Report-Modules%3A-panoply_ssgsea_report)
 
 The following runtime parameters apply to each task, they can be changed but have the following defaults unless otherwise specified:

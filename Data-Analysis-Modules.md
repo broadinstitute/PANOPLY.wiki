@@ -10,6 +10,8 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 * [panoply_immune_analysis](./Data-Analysis-Modules%3A-panoply_immune_analysis)
 * [panoply_mo_nmf](./Data-Analysis-Modules%3A-panoply_mo_nmf)
 * [panoply_rna_protein_correlation](./Data-Analysis-Modules%3A-panoply_rna_protein_correlation)
+* [panoply_so_nmf](./Data-Analysis-Modules%3A-panoply_so_nmf)
+* [panoply_so_nmf_sankey](./Data-Analysis-Modules%3A-panoply_so_nmf_sankey)
 * [panoply_ssgsea](./Data-Analysis-Modules%3A-panoply_ssgsea)
 * [panoply_quilts](./Data-Analysis-Modules%3A-panoply_quilts)
 
