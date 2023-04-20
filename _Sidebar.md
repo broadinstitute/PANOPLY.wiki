@@ -2,6 +2,7 @@
   * [PANOPLY Tutorial](./PANOPLY-Tutorial)
   * [Data Preparation Modules](./Data-Preparation-Modules)
     * [panoply_cosmo](./Data-Preparation-Modules%3A-panoply_cosmo)
+    * [panoply_filter](./Data-Preparation-Modules%3A-panoply_filter)
     * [panoply_normalize_ms_data](./Data-Preparation-Modules%3A-panoply_normalize_ms_data)
     * [panoply_parse_sm_table](./Data-Preparation-Modules%3A-panoply_parse_sm_table)
     * [panoply_ptm_normalization](./Data-Preparation-Modules%3A-panoply_ptm_normalization)
