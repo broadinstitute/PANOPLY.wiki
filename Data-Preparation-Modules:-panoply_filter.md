@@ -51,9 +51,12 @@ Tarball including the following files in the `filtered-data` subdirectory:
 
 * Filtered data files:
 	* data table containing *only* QC-pass samples (`*-ratio-norm.gct`), with no other filters applied
-	* data table containing non-`QC.pass` samples of some {qc.type} (`*-ratio-norm-{qc.type}.gct`), with no other filters applied
 	* filtered data table (`*-ratio-norm-filt.gct`)
+
+* Optional data files:
+	* data table containing non-`QC.pass` samples of some {qc.type} (`*-ratio-norm-{qc.type}.gct`), with no other filters applied
 	* filtered data table, with rows (protein/PTM sites) containing any NA values excluded (`*-ratio-norm-filt-noNA.gct`)
+
 
 	
 ## References
