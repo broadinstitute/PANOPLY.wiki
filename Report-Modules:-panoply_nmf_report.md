@@ -1,8 +1,8 @@
-# ```panoply_mo_nmf_report```
+# ```panoply_nmf_report```
 
 ## Description
 
-This module creates an [R markdown](https://rmarkdown.rstudio.com/) report for the [panoply_mo_nmf](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf) module. The report provides:
+This module creates an [R markdown](https://rmarkdown.rstudio.com/) report for the [panoply_nmf](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf) module. The report provides:
 
 * Table summarizing the number of features per data type used in the clustering.
 
@@ -24,12 +24,14 @@ This module creates an [R markdown](https://rmarkdown.rstudio.com/) report for t
 
 * Silhouette plot depicting cluster stability.
 
-* Table listing all parameters used in [panoply_mo_nmf](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_mo_nmf).
+* Table listing all parameters used in [panoply_nmf](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf) and [panoply_nmf_postprocess](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf_postprocess).
 
 ## Input
 
 ### Required inputs:
-* ```tarball```: (`.tar` file) tarball from ```panoply_mo_nmf```
+* ```nmf_results```: (`.tar` file) tarball from ```panoply_nmf```
+* ```postprocess_tarball```: (`.tar` file) tarball from ```panoply_nmf_postprocess```
+* ```nclust```: (Int) Factorization rank used in ```panoply_nmf_postprocess```
 * ```label```: (String) label used in the report title
 
 
