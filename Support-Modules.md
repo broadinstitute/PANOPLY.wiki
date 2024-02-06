@@ -7,10 +7,8 @@ The following links provide documentation on each PANOPLY Support Module:
 * [panoply_cna_setup](./Support-Modules%3A-panoply_cna_setup)
 * [panoply_download](./Support-Modules%3A-panoply_download)
 * [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
-* [panoply_mo_nmf_pre](./Support-Modules%3A-panoply_mo_nmf_pre)
-* [panoply_so_assemble_drivers](./Support-Modules%3A-panoply_so_assemble_drivers)
-* [panoply_so_assemble_results](./Support-Modules%3A-panoply_so_assemble_results)
-* [panoply_so_nmf_pre](./Support-Modules%3A-panoply_so_nmf_pre)
+* [panoply_nmf_balance_omes](./Support-Modules%3A-panoply_nmf_balance_omes)
+* [panoply_nmf_assemble_results](./Support-Modules%3A-panoply_nmf_assemble_results)
 * [panoply_unified_assemble_results](./Support-Modules%3A-panoply_unified_assemble_results)
 
 The following runtime parameters apply to each task, they can be changed but have the following defaults unless otherwise specified:
