@@ -112,7 +112,7 @@ To test for overrepresentation of categorical variables defined under `group.col
 
 #### panoply_nmf
 * ```kmin```: (Int, default = 2) Minimal factorization rank.
-* ```kmax```: (Int, default = 10) Maximal factorization rank.
+* ```kmax```: (Int, default = 8) Maximal factorization rank.
 * ```exclude_2```: (Boolean, default = TRUE) If TRUE, 'k=2' will be excluded from calculation of the optimal rank.
 * ```nmf_method```: (String, default = "lee"). NMF method supported by the [NMF R-package](https://cran.r-project.org/web/packages/NMF/index.html). Controlled by `method` in `.yaml` file
 * ```nrun```: (Int, default = 50) Number of NMF runs with different starting seeds.
