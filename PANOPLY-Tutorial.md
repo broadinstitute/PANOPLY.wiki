@@ -37,146 +37,140 @@ To use the custom notebook docker, choose `Custom Environment` in the `Applicati
 Then click `NEXT` at the bottom of the menu. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
 
 1. Run the initialization code section by choosing `Cell -> Run Cells` or hitting `Shift-ENTER`.:
-
-```
-source( "/panda/build-config.r" )
-panda_initialize("pipelines")
-```
+	```
+	source( "/panda/build-config.r" )
+	panda_initialize("pipelines")
+	```
 
 1. The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in the `Upload ZIP file to workspace bucket` section of the notebook.
+	Run 
+	```
+	panda_datatypes()
+	```
+	to list numerical mapping of allowable input data types. Then run 
+	```
+	panda_input()
+	```
+	provide the to uploaded input `zip` file as input and map files with datatypes as shown below:
 
-Run 
-```
-panda_datatypes()
-```
-to list numerical mapping of allowable input data types. Then run 
-```
-panda_input()
-```
-provide the to uploaded input `zip` file as input and map files with datatypes as shown below:
+	```
+	$$ Enter uploaded zip file name (test.zip): tutorial-brca-input.zip
+	.. brca-retrospective-v5.0-cna-data.gct: 6
+	.. brca-retrospective-v5.0-phosphoproteome-ratio-norm-NArm.gct: 2
+	.. brca-retrospective-v5.0-proteome-ratio-norm-NArm.gct: 1
+	.. brca-retrospective-v5.0-rnaseq-data.gct: 5
+	.. brca-retrospective-v5.0-groups.csv: 8
+	.. brca-retrospective-v5.0-sample-annotation.csv: 7
+	.. msigdb_v7.0_h.all.v7.0.symbols.gmt: 11
 
-```
-$$ Enter uploaded zip file name (test.zip): tutorial-brca-input.zip
-.. brca-retrospective-v5.0-cna-data.gct: 6
-.. brca-retrospective-v5.0-phosphoproteome-ratio-norm-NArm.gct: 2
-.. brca-retrospective-v5.0-proteome-ratio-norm-NArm.gct: 1
-.. brca-retrospective-v5.0-rnaseq-data.gct: 5
-.. brca-retrospective-v5.0-groups.csv: 8
-.. brca-retrospective-v5.0-sample-annotation.csv: 7
-.. msigdb_v7.0_h.all.v7.0.symbols.gmt: 11
+	============================
+	.. INFO. Sample annotation file successfully validated.
+	============================
 
-============================
-.. INFO. Sample annotation file successfully validated.
-============================
+	============================
+	.. INFO. Validating sample IDs in all files.
+	============================
+	.. INFO. CNA successfully validated.
+	.. INFO. PHOSPHOPROTEOME successfully validated.
+	.. INFO. PROTEOME successfully validated.
+	.. INFO. RNA successfully validated.
 
-============================
-.. INFO. Validating sample IDs in all files.
-============================
-.. INFO. CNA successfully validated.
-.. INFO. PHOSPHOPROTEOME successfully validated.
-.. INFO. PROTEOME successfully validated.
-.. INFO. RNA successfully validated.
-
-============================
-.. INFO. Validating gene IDs in GCT files.
-============================
-.. INFO. Default Gene ID column 'geneSymbol' detected in CNA data.
-.. INFO. Default Gene ID column 'geneSymbol' detected in PHOSPHOPROTEOME data.
-.. INFO. Default Gene ID column 'geneSymbol' detected in PROTEOME data.
-.. INFO. Default Gene ID column 'geneSymbol' detected in RNA data.
-============================
-.. DONE.
-============================
-```
+	============================
+	.. INFO. Validating gene IDs in GCT files.
+	============================
+	.. INFO. Default Gene ID column 'geneSymbol' detected in CNA data.
+	.. INFO. Default Gene ID column 'geneSymbol' detected in PHOSPHOPROTEOME data.
+	.. INFO. Default Gene ID column 'geneSymbol' detected in PROTEOME data.
+	.. INFO. Default Gene ID column 'geneSymbol' detected in RNA data.
+	============================
+	.. DONE.
+	============================
+	```
 
 1. Run
-```
-panda_preprocessing()
-```
-and toggle off proteome normalization, filtering, and PTM-SEA:
-```
-Does proteomics data need normalization? (y/n): n
-Does proteomics data need filtering? (y/n): n
-Phosphoproteome data detected. Should PTM-SEA be run? (y/n): n
-============================
-============================
-.. DONE.
-============================
-```
+	```
+	panda_preprocessing()
+	```
+	and toggle off proteome normalization, filtering, and PTM-SEA:
+	```
+	Does proteomics data need normalization? (y/n): n
+	Does proteomics data need filtering? (y/n): n
+	Phosphoproteome data detected. Should PTM-SEA be run? (y/n): n
+	============================
+	============================
+	.. DONE.
+	============================
+	```
 
 1. Provide `groups`, or annotations of interest to be analyzed (e.g. enrichement analysis, outlier analysis, etc.). A `groups` file is already included in the tutorial input to choose specific annotations for this purpose. Retain the groups file:
-
-```
-max.categories <- 10
-panda_groups()
-```
-
-```
-Groups file already present. Keep it? (y/n): y
-.. Selected groups:
- 1: PAM50
- 2: ER.Status
- 3: PR.Status
- 4: HER2.Status
- 5: TP53.mutation
- 6: PIK3CA.mutation
- 7: GATA3.mutation
-============================
-.. DONE.
-============================
-```
+	```
+	max.categories <- 10
+	panda_groups()
+	```
+	```
+	Groups file already present. Keep it? (y/n): y
+	.. Selected groups:
+	 1: PAM50
+	 2: ER.Status
+	 3: PR.Status
+	 4: HER2.Status
+	 5: TP53.mutation
+	 6: PIK3CA.mutation
+	 7: GATA3.mutation
+	============================
+	.. DONE.
+	============================
+	```
 
 1. Skip down to the **Sample Sets** section and run 
-```
-panda_sample_subsets()
-```
-and do no add any additional sample subsets:
-```
-$$ Add additional sample subsets? (y/n): n
-============================
-.. Sample sets to be added to Terra Workspace: 
-.. all
-============================
-.. DONE.
-============================
-```
-By default a sample set with all the input samples will be created.
-
+	```
+	panda_sample_subsets()
+	```
+	and do no add any additional sample subsets:
+	```
+	$$ Add additional sample subsets? (y/n): n
+	============================
+	.. Sample sets to be added to Terra Workspace: 
+	.. all
+	============================
+	.. DONE.
+	============================
+	```
+	By default a sample set with all the input samples will be created.
 
 1. Run
-```
-select_COSMO_attributes()
-```
-and turn COSMO off:
-```
-Run COSMO? (y/n): n
-Select COSMO attributes anyways to run COSMO later? (y/n): n
-============================
-.. DONE.
-============================
-```
-
-
+	```
+	select_COSMO_attributes()
+	```
+	and turn COSMO off:
+	```
+	Run COSMO? (y/n): n
+	Select COSMO attributes anyways to run COSMO later? (y/n): n
+	============================
+	.. DONE.
+	============================
+	```
+	
 1. Finalize options:
-```
-panda_finalize()
-```
-```
-============================
-.. DONE.
-============================
-```
-and run PANDA:
-```
-run_panda()
-```
-This will take 5-10 minutes to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, the `sample_set` table in the `DATA` tab will be populated, with the default sample-set `all` containing all samples, 
+	```
+	panda_finalize()
+	```
+	```
+	============================
+	.. DONE.
+	============================
+	```
+	and run PANDA:
+	```
+	run_panda()
+	```
+	This will take 5-10 minutes to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, the `sample_set` table in the `DATA` tab will be populated, with the default sample-set `all` containing all samples, 
 
-![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab-v1_4.png)
+	![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab-v1_4.png)
 
-and a `sample_set` directory with data files will be created on the google bucket (accessed via the `Files` button on the left side in the `DATA` tab).
+	and a `sample_set` directory with data files will be created on the google bucket (accessed via the `Files` button on the left side in the `DATA` tab).
 
-![*Figure 8.* Files in google bucket associated with workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/google-bucket-v1_4.png)
+	![*Figure 8.* Files in google bucket associated with workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/google-bucket-v1_4.png)
 
 
 ## 4. Run Workflow
@@ -208,7 +202,7 @@ On successful completion of the submitted job, the `JOB HISTORY` tab will show a
 
 ![*Figure 13.* The `JOB HISTORY` page after successful job completion.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-success-v1_4-markup.png)
 
-Click on the `Job Manager` icon, circled in blue, to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
+Click on the `Job Manager` icon (circled in blue in the Figure) to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
 
 ![*Figure 14.* The `Job Manager` outputs tab.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-manager-v1_4.png)
 
