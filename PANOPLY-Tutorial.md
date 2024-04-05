@@ -20,19 +20,19 @@ Clone the Terra production workspace at [PANOPLY_Production_Pipelines_v1_4](http
 ## 3. Run PANOPLY startup notebook
 Select the `NOTEBOOK` tab and click on `PANOPLY-startup-notebook`.
 
-![*Figure 3.* The `NOTEBOOK` tab with the `PANOPLY-startup-notebook`](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook-tab.png)
+![*Figure 3.* The `NOTEBOOK` tab with the `PANOPLY-startup-notebook`](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook-tab-v1_4.png)
 
 The opened notebook is shown below:
 
-![*Figure 4.* Open PANOPLY startup notebook](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook.png)
+![*Figure 4.* Open PANOPLY startup notebook](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook-v1_4.png)
 
-Once the notebook is open, click on the `EDIT` button on top to start the Cloud Environment. The `Cloud Environment` popup will look like this:
+Once the notebook is open, click on the `OPEN` button on top. You will be prompted to start the Cloud Environment; the `Cloud Environment` popup will look like this:
 
-![*Figure 5.* Cloud Environment Popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-env.png)
+![*Figure 5.* Cloud Environment Popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-env-v1_4.png)
 
-Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Application Configuration` pull-down menu. Enter `gcr.io/broadcptac/panda:1_4` in the `Container image` text box.
+In the `Application Configuration` pull-down menu, choose `Custom Environment` . Enter `gcr.io/broadcptac/panda:1_4` in the `Container image` text box (A). Optionally, under `Cloud Compute Profile`, increase `CPUs` to `4` and `Memory` to `15GB` to improve runtime (B).
 
-![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker-v1_4.png)
+![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker-v1_4-markup.png)
 
 Then click `NEXT`. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
 
