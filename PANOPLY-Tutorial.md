@@ -136,7 +136,7 @@ Then click `NEXT` at the bottom of the menu. Click `CREATE` when the Unverified 
 	.. DONE.
 	============================
 	```
-	By default a sample set with all the input samples will be created.
+	By default a sample set `all` will be created, containing all the input samples.
 
 1. Run
 	```
@@ -150,7 +150,7 @@ Then click `NEXT` at the bottom of the menu. Click `CREATE` when the Unverified 
 	.. DONE.
 	============================
 	```
-	
+
 1. Finalize options:
 	```
 	panda_finalize()
@@ -202,7 +202,7 @@ On successful completion of the submitted job, the `JOB HISTORY` tab will show a
 
 ![*Figure 13.* The `JOB HISTORY` page after successful job completion.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-success-v1_4-markup.png)
 
-Click on the `Job Manager` icon (circled in blue in the Figure) to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
+Click on the `Job Manager` icon (circled in blue in above) to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
 
 ![*Figure 14.* The `Job Manager` outputs tab.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-manager-v1_4.png)
 
@@ -225,7 +225,7 @@ The time and cost can vary depending on runtime conditions, pre-emption of runni
 
 | Item                     |             |Approx. Time (Range)|Approx. Cost (Range)|
 |--------------------------|-------------|:------------------:|:------------------:|
-| Startup Notebook to prepare workspace (`panda`) | | 45 min <br />(30-60 min) | $1 <br />($0-$1) |
+| Startup Notebook to prepare workspace (`panda`) | | 15 min <br />(10-30 min) | $1 <br />($0-$1) |
 | Main pipeline for proteome data (`panoply_main`) | | 3.5 hr <br />(3-4 hr) | $2 <br />($1-$5) |
 | Unified pipeline for proteome+PTM, including NMF multi-omics clustering and CMAP analysis (`panoply_unified_workflow`) |||
 | |Total | 9.5 hr <br />(8-10 hr) | $55 <br />($50-$75) |
