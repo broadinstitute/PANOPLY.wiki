@@ -22,30 +22,30 @@ Select the `NOTEBOOK` tab and click on `PANOPLY-startup-notebook`.
 
 ![*Figure 3.* The `NOTEBOOK` tab with the `PANOPLY-startup-notebook`](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook-tab-v1_4.png)
 
-The opened notebook is shown below:
+The notebook is shown below:
 
 ![*Figure 4.* Open PANOPLY startup notebook](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/notebook-v1_4.png)
 
-Once the notebook is open, click on the `OPEN` button on top. You will be prompted to start the Cloud Environment; the `Cloud Environment` popup will look like this:
+Click on the `OPEN` button on top. You will be prompted to start the Cloud Environment; the `Cloud Environment` popup will look like this:
 
 ![*Figure 5.* Cloud Environment Popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-env-v1_4.png)
 
-In the `Application Configuration` pull-down menu, choose `Custom Environment` . Enter `gcr.io/broadcptac/panda:1_4` in the `Container image` text box (A). Optionally, under `Cloud Compute Profile`, increase `CPUs` to `4` and `Memory` to `15GB` to improve runtime (B).
+To use the custom notebook docker, choose `Custom Environment` in the `Application Configuration` pull-down menu, and enter `gcr.io/broadcptac/panda:1_4` in the `Container image` text box (A). Optionally, to improve runtime for larger datasets, increase `CPUs` to `4` and `Memory` to `15GB` under `Cloud Compute Profile` (B).
 
 ![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker-v1_4-markup.png)
 
-Then click `NEXT`. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
+Then click `NEXT` at the bottom of the menu. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
 
-* Run the initialization code section by choosing `Cell -> Run Cells` or hitting `Shift-ENTER`.:
+1. Run the initialization code section by choosing `Cell -> Run Cells` or hitting `Shift-ENTER`.:
 
 ```
 source( "/panda/build-config.r" )
 panda_initialize("pipelines")
 ```
 
-* The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in the `Upload ZIP file to workspace bucket` section of the notebook.
+1. The data has already been prepared and is available as a zip file [here](https://github.com/broadinstitute/PANOPLY/blob/dev/tutorial/tutorial-brca-input.zip). Download this file to your local computer and then upload it to the google bucket using instructions in the `Upload ZIP file to workspace bucket` section of the notebook.
 
-* Run 
+Run 
 ```
 panda_datatypes()
 ```
@@ -89,7 +89,7 @@ $$ Enter uploaded zip file name (test.zip): tutorial-brca-input.zip
 ============================
 ```
 
-* Run
+1. Run
 ```
 panda_preprocessing()
 ```
@@ -104,7 +104,7 @@ Phosphoproteome data detected. Should PTM-SEA be run? (y/n): n
 ============================
 ```
 
-* Provide `groups` for annotation, association and enrichment analysis. A `groups` file is already included in the input to choose specific annotations for this purpose. Retain the groups file:
+1. Provide `groups`, or annotations of interest to be analyzed (e.g. enrichement analysis, outlier analysis, etc.). A `groups` file is already included in the tutorial input to choose specific annotations for this purpose. Retain the groups file:
 
 ```
 max.categories <- 10
@@ -126,7 +126,7 @@ Groups file already present. Keep it? (y/n): y
 ============================
 ```
 
-* Skip down to the **Sample Sets** section and run 
+1. Skip down to the **Sample Sets** section and run 
 ```
 panda_sample_subsets()
 ```
@@ -143,7 +143,7 @@ $$ Add additional sample subsets? (y/n): n
 By default a sample set with all the input samples will be created.
 
 
-* Run
+1. Run
 ```
 select_COSMO_attributes()
 ```
@@ -157,7 +157,7 @@ Select COSMO attributes anyways to run COSMO later? (y/n): n
 ```
 
 
-* Finalize options:
+1. Finalize options:
 ```
 panda_finalize()
 ```
@@ -170,7 +170,7 @@ and run PANDA:
 ```
 run_panda()
 ```
-This will take 5-10 minutes to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, the `sample_set` table in the `DATA` tab will be populated, with the default sample-set `all`, containing all samples, 
+This will take 5-10 minutes to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, the `sample_set` table in the `DATA` tab will be populated, with the default sample-set `all` containing all samples, 
 
 ![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab-v1_4.png)
 
@@ -201,16 +201,16 @@ Start the workflow by clicking the `RUN ANALYSIS` button, and confirm launch by 
 
 The progress of the launched job can be monitored using the `JOB HISTORY` tab:
 
-![*Figure 12.* The `JOB HISTORY` tab](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history.png)
+![*Figure 12.* The `JOB HISTORY` tab](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-v1_4.png)
 
 ## 5. Inspect and download results
 On successful completion of the submitted job, the `JOB HISTORY` tab will show a `Succeeded` status for the job. 
 
-![*Figure 13.* The `JOB HISTORY` tab after successful job completion.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-success.png)
+![*Figure 13.* The `JOB HISTORY` page after successful job completion.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-history-success-v1_4-markup.png)
 
-Click on `View` (circled in red in the Figure) to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
+Click on the `Job Manager` icon, circled in blue, to get to the `Job Manager` page. Here, select the `OUTPUTS` tab to see all output files:
 
-![*Figure 14.* The `Job Manager` page.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-manager.png)
+![*Figure 14.* The `Job Manager` outputs tab.](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/job-manager-v1_4.png)
 
 
 ## Results and output reports
