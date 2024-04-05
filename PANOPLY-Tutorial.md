@@ -9,9 +9,9 @@ This PANOPLY tutorial provides a tour of how to use the PANOPLY proteogenomic da
 2. Once you have an account, you need to create a [cloud billing account and project](https://support.terra.bio/hc/en-us/articles/360026182251-How-to-set-up-billing-in-Terra). Here, you will find step-by-step instructions to set up billing, including a free credits program for new users to try out Terra with $300 in Google Cloud credits.
 
 ## 2. Clone PANOPLY production workspace
-Clone the Terra production workspace at [PANOPLY_Production_Pipelines_v1_2](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_2).
+Clone the Terra production workspace at [PANOPLY_Production_Pipelines_v1_4](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_4).
 
-1. Navigate to [workspace](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_2). Click the circle with 3 dots at the top right and clone the workspace. When naming the new workspace, avoid special characters or spaces, and use *only* letters, numbers and underscores.
+1. Navigate to [workspace](https://app.terra.bio/#workspaces/broad-firecloud-cptac/PANOPLY_Production_Pipelines_v1_4). Click the circle with 3 dots at the top right and clone the workspace. When naming the new workspace, avoid special characters or spaces, and use *only* letters, numbers and underscores.
 
 ![*Figure 1.* Cloning the production workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/clone-workspace.png)
 
@@ -30,9 +30,9 @@ Once the notebook is open, click on the `EDIT` button on top to start the Cloud 
 
 ![*Figure 5.* Cloud Environment Popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-env.png)
 
-Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Application Configuration` pull-down menu. Enter `broadcptac/panda:1_0` in the `Container image` text box:
+Click on the `CUSTOMIZE` button, and choose `Custom Environment` in the `Application Configuration` pull-down menu. Enter `gcr.io/broadcptac/panda:1_4` in the `Container image` text box.
 
-![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker.png)
+![*Figure 6.* Cloud Environment with PANDA docker filled in](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/cloud-panda-docker-v1_4.png)
 
 Then click `NEXT`. Click `CREATE` when the Unverified Docker image page shows up. Once the Cloud Environment is running and the notebook is in EDIT mode (this may take a few minutes), read and follow the instructions in the notebook. In the notebook 
 
@@ -63,18 +63,42 @@ $$ Enter uploaded zip file name (test.zip): tutorial-brca-input.zip
 .. brca-retrospective-v5.0-rnaseq-data.gct: 5
 .. brca-retrospective-v5.0-groups.csv: 8
 .. brca-retrospective-v5.0-sample-annotation.csv: 7
-.. master-parameters_tutorial.yaml: 9
 .. msigdb_v7.0_h.all.v7.0.symbols.gmt: 11
-Does proteomics data need normalization? (y/n): n
 
 ============================
 .. INFO. Sample annotation file successfully validated.
 ============================
-.. INFO. Validating sample IDs in other files ..
-.. INFO. cna successfully validated.
-.. INFO. phosphoproteome successfully validated.
-.. INFO. proteome successfully validated.
-.. INFO. rna successfully validated.
+
+============================
+.. INFO. Validating sample IDs in all files.
+============================
+.. INFO. CNA successfully validated.
+.. INFO. PHOSPHOPROTEOME successfully validated.
+.. INFO. PROTEOME successfully validated.
+.. INFO. RNA successfully validated.
+
+============================
+.. INFO. Validating gene IDs in GCT files.
+============================
+.. INFO. Default Gene ID column 'geneSymbol' detected in CNA data.
+.. INFO. Default Gene ID column 'geneSymbol' detected in PHOSPHOPROTEOME data.
+.. INFO. Default Gene ID column 'geneSymbol' detected in PROTEOME data.
+.. INFO. Default Gene ID column 'geneSymbol' detected in RNA data.
+============================
+.. DONE.
+============================
+```
+
+* Run
+```
+panda_preprocessing()
+```
+and toggle off proteome normalization, filtering, and PTM-SEA:
+```
+Does proteomics data need normalization? (y/n): n
+Does proteomics data need filtering? (y/n): n
+Phosphoproteome data detected. Should PTM-SEA be run? (y/n): n
+============================
 ============================
 .. DONE.
 ============================
@@ -118,6 +142,21 @@ $$ Add additional sample subsets? (y/n): n
 ```
 By default a sample set with all the input samples will be created.
 
+
+* Run
+```
+select_COSMO_attributes()
+```
+and turn COSMO off:
+```
+Run COSMO? (y/n): n
+Select COSMO attributes anyways to run COSMO later? (y/n): n
+============================
+.. DONE.
+============================
+```
+
+
 * Finalize options:
 ```
 panda_finalize()
@@ -131,19 +170,19 @@ and run PANDA:
 ```
 run_panda()
 ```
-This will take a while (a few hours) to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, `participants`, `samples` and `sample_set` tables in the `DATA` tab will be populated, 
+This will take 5-10 minutes to read in all the input data types, populate the data model, and upload all the data to the google bucket associated with the workspace. After successful completion of `run_panda()`, the `sample_set` table in the `DATA` tab will be populated, with the default sample-set `all`, containing all samples, 
 
-![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab.png)
+![*Figure 7.* Data Tab in the workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/data-tab-v1_4.png)
 
-and several directories with data files will be created on the google bucket (accessed via the `Files` button on the left side in the `DATA` tab).
+and a `sample_set` directory with data files will be created on the google bucket (accessed via the `Files` button on the left side in the `DATA` tab).
 
-![*Figure 8.* Files in google bucket associated with workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/google-bucket.png)
+![*Figure 8.* Files in google bucket associated with workspace](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/google-bucket-v1_4.png)
 
 
 ## 4. Run Workflow
 Once the startup notebook has completed running, and the data tables and files have been populated, navigate to the `WORKFLOWS` tab, locate the `panoply_main_proteome` workflow and click on it. A screen like the image below will appear:
 
-![*Figure 9.* The `panoply_main` workflow screen for setting inputs and running the workflow](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/panoply-main.png)
+![*Figure 9.* The `panoply_main` workflow screen for setting inputs and running the workflow](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/panoply-main-v1_4.png)
 
 Fill out the `job_identifier` with an appropriate name. All other required (and some optional) inputs will be already correctly configured to use data tables created by running the startup notebook. Further, in the top section, ensure that:
 
@@ -158,7 +197,7 @@ Click `OK` on the `Select Data` screen to return to the `panoply_main_proteome` 
 
 Start the workflow by clicking the `RUN ANALYSIS` button, and confirm launch by clicking the `LAUNCH` button on the popup:
 
-![*Figure 11.* The `Confirm Launch` popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/confirm-launch.png)
+![*Figure 11.* The `Confirm Launch` popup](https://raw.githubusercontent.com/broadinstitute/PANOPLY/dev/tutorial/images/confirm-launch-v1_4.png)
 
 The progress of the launched job can be monitored using the `JOB HISTORY` tab:
 
@@ -181,14 +220,14 @@ Running PANOPLY workflows generate several interactive `*_report`s that are HTML
 
 ## panoply_unified_workflow
 
-In a manner similar to running `panoply_main_proteome` (which runs the full proteogenomic analysis workflow for the global *proteome* data), the `panoply_unified_workflow` can also be run. This workflow automatically runs proteogenomic analysis for the proteome and phosphoproteome data, in addition to immune analysis (using `panoply_immune_analysis`), outlier analysis (using `panoply_blacksheep`) and NMF multi-omic clustering (using `panoply_mo_nmf`). The `panoply_unified_workflow` can also run CMAP analysis (using `panoply_cmap_analysis`) but this modules is disabled, since running it can be expensive (about $150). The CMAP module can be enabled by setting `run_cmap` to `"true"`. Again, all results and reports can be found under the `OUTPUTS` tab, with descriptions of reports at [Navigating Results](https://github.com/broadinstitute/PANOPLY/wiki/Navigating-Results).
+In a manner similar to running `panoply_main_proteome` (which runs the full proteogenomic analysis workflow for the global *proteome* data), the `panoply_unified_workflow` can also be run. This workflow automatically runs proteogenomic analysis for the proteome and phosphoproteome data, in addition to immune analysis (using `panoply_immune_analysis`), outlier analysis (using `panoply_blacksheep`) and NMF multi-omic clustering (using `panoply_nmf`). The `panoply_unified_workflow` can also run CMAP analysis (using `panoply_cmap_analysis`) but this modules is disabled, since running it can be expensive (about $150). The CMAP module can be enabled by setting `run_cmap` to `"true"`. Again, all results and reports can be found under the `OUTPUTS` tab, with descriptions of reports at [Navigating Results](https://github.com/broadinstitute/PANOPLY/wiki/Navigating-Results).
 
 
 ## Time and Cost
 
 The table below summarizes expected time and cost for running various components of PANOPLY on the tutorial dataset. The table also provides ballpark estimates and ranges for each component assuming default parameter settings.
 
-The time and cost can vary depending on runtime conditions, pre-emption of running jobs, and parameter settings. For example, increasing the number of random permutations for multi-omics NMF clusters (`panoply_mo_nmf`) or CMAP analysis (`panoply_cmap_analysis`) will result in proportional increase in cost and time. Terra also includes a caching mechanism that reuses results for modules with no changes (to the module and input data/parameters). Enabling call caching can result in significant cost and time savings when only a few modules in a pipeline need to be rerun. In addition, Terra dispatches modules in parallel -- modules with input data available are run in parallel. This reduces total pipeline run time when compared to the cumulative time needed to run all modules.
+The time and cost can vary depending on runtime conditions, pre-emption of running jobs, and parameter settings. For example, increasing the number of random permutations for multi-omics NMF clusters (`panoply_nmf`) or CMAP analysis (`panoply_cmap_analysis`) will result in proportional increase in cost and time. Terra also includes a caching mechanism that reuses results for modules with no changes (to the module and input data/parameters). Enabling call caching can result in significant cost and time savings when only a few modules in a pipeline need to be rerun. In addition, Terra dispatches modules in parallel -- modules with input data available are run in parallel. This reduces total pipeline run time when compared to the cumulative time needed to run all modules.
 
 | Item                     |             |Approx. Time (Range)|Approx. Cost (Range)|
 |--------------------------|-------------|:------------------:|:------------------:|
@@ -197,7 +236,7 @@ The time and cost can vary depending on runtime conditions, pre-emption of runni
 | Unified pipeline for proteome+PTM, including NMF multi-omics clustering and CMAP analysis (`panoply_unified_workflow`) |||
 | |Total | 9.5 hr <br />(8-10 hr) | $55 <br />($50-$75) |
 | |Main pipeline on proteome+PTM (`panoply_main`) | 4.5 hr <br />(3-5 hr) | $5 <br />($1-$10) |
-| |Multi-omics NMF clustering (`panoply_mo_nmf`) | 4 hr <br />(3-4 hr) | $25 <br />($15-$50) | 
+| |Multi-omics NMF clustering (`panoply_nmf`) | 4 hr <br />(3-4 hr) | $25 <br />($15-$50) | 
 | |CMAP analysis (`panoply_cmap_analysis`) | 3 hr <br />(2-3 hr) | $25 <br />($15-$50) |
 | Storage for input data + results of pipeline runs (~15 GB total) | | | $2-$3 / month |
 
