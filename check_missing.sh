@@ -117,11 +117,11 @@ check_tasks() {
                 
                 if ! wiki_page_exists "$task_name" "$module_type"; then
                     missing_count=$((missing_count + 1))
-                    echo "MISSING: $task_name (should be $module_type)" | tee -a "$MISSING_TASKS_FILE"
+                    print_status $RED "MISSING: $task_name (should be $module_type)" | tee -a "$MISSING_TASKS_FILE"
                     echo "  Expected file: $WIKI_DIR/${module_type}:-${task_name}.md" >> "$MISSING_TASKS_FILE"
                     echo "" >> "$MISSING_TASKS_FILE"
                 else
-                    echo "FOUND: $task_name ($module_type)"
+                    print_status $GREEN "FOUND: $task_name ($module_type)"
                 fi
             else
                 skipped_count=$((skipped_count + 1))
@@ -160,11 +160,11 @@ check_workflows() {
                 
                 if ! wiki_page_exists "$workflow_name" "Pipelines"; then
                     missing_count=$((missing_count + 1))
-                    echo "MISSING: $workflow_name (should be Pipelines)" | tee -a "$MISSING_WORKFLOWS_FILE"
+                    print_status $RED "MISSING: $workflow_name (should be Pipelines)" | tee -a "$MISSING_WORKFLOWS_FILE"
                     echo "  Expected file: $WIKI_DIR/Pipelines:-${workflow_name}.md" >> "$MISSING_WORKFLOWS_FILE"
                     echo "" >> "$MISSING_WORKFLOWS_FILE"
                 else
-                    echo "FOUND: $workflow_name (Pipelines)"
+                    print_status $GREEN "FOUND: $workflow_name (Pipelines)"
                 fi
             else
                 skipped_count=$((skipped_count + 1))
