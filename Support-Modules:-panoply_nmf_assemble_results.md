@@ -1,4 +1,3 @@
-
 # ```panoply_nmf_assemble_results```
 
 ## Description

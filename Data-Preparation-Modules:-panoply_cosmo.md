@@ -1,6 +1,6 @@
-## PANOPLY implementation of COSMO
+## ```panoply_cosmo```
 
-Find full COSMO documentation [here](https://github.com/bzhanglab/COSMO).
+This is a PANOPLY implenentation of the COSMO toolset. Full COSMO documentation [here](https://github.com/bzhanglab/COSMO).
 
 ### Inputs
 

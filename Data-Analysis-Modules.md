@@ -12,7 +12,7 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 * [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf)
 * [panoply_quilts](./Data-Analysis-Modules%3A-panoply_quilts)
 * [panoply_rna_protein_correlation](./Data-Analysis-Modules%3A-panoply_rna_protein_correlation)
-* [panoply_sankey](./Data-Analysis-Modules%3A-panoply_so_nmf_sankey)
+* [panoply_sankey](./Data-Analysis-Modules%3A-panoply_sankey)
 * [panoply_ssgsea](./Data-Analysis-Modules%3A-panoply_ssgsea)
 
 Each data analysis module is run in its own (appropriately named) subdirectory that contains results and intermediate files generate during execution, along with code.

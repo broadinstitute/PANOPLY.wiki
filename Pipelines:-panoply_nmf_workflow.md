@@ -7,7 +7,7 @@ This pipeline executes the following workflows:
 
 | module                    | description
 | ----------------------- | ---------------------------------------------------------------- |
-| [<code>panoply_nmf_internal_workflow</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf)         |   performs NMF analysis, post-processing, and characterization |
+| [<code>panoply_nmf_internal_workflow</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf_internal_workflow)         |   performs NMF analysis, post-processing, and characterization |
 | [<code>panoply_sankey_workflow</code>](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_sankey_workflow)         |   generates sankey-diagram comparisons of SO-NMF results, requires `run_so_nmf=TRUE` |
 | [<code>panoply_nmf_assemble_results</code>](https://github.com/broadinstitute/PANOPLY/wiki/Support-Modules%3A-panoply_nmf_assemble_results)   |   compiles all results and reports into single tar |
 
