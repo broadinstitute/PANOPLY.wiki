@@ -19,6 +19,7 @@ SIDEBAR_ISSUES_FILE="${OUTPUT_DIR}/sidebar_issues.txt"
 REFERENCE_ISSUES_FILE="${OUTPUT_DIR}/reference_issues.txt"
 ORPHANED_FILES_FILE="${OUTPUT_DIR}/orphaned_files.txt"
 FILENAME_TITLE_ISSUES_FILE="${OUTPUT_DIR}/filename_title_issues.txt"
+OVERVIEW_ISSUES_FILE="${OUTPUT_DIR}/overview_issues.txt"
 MISSING_TASKS_FILE="${OUTPUT_DIR}/missing_tasks.txt"
 MISSING_WORKFLOWS_FILE="${OUTPUT_DIR}/missing_workflows.txt"
 WIKI_FORMAT_REPORT="${OUTPUT_DIR}/wiki_format_report.txt"
@@ -61,10 +62,20 @@ show_usage() {
     echo "  -w WIKI_DIR    Local directory for PANOPLY Wiki (for format-validation checks)"
     echo "  -p PANOPLY_DIR Local directory for PANOPLY Git (for missing module checks)"
     echo "  -m MODULE      Check references to specific module (e.g., -m panoply_nmf)"
-    echo "  -o             Turn on orphaned files check (default is off)"
+    echo ""
+    echo "Individual Check Flags (run only specific checks):"
+    echo "  -a             Run all checks (default)"
+    echo "  -b             Run sidebar consistency check only"
+    echo "  -c             Run internal references check only"
+    echo "  -d             Run module type overview check only"
+    echo "  -e             Run orphaned files check only (default is OFF, even with -a flag)"
+    echo "  -g             Run filename vs title consistency check only"
+    echo "  -i             Run missing tasks check only"
+    echo "  -j             Run missing workflows check only"
+    echo ""
+    echo "Combination Flags:"
     echo "  -s             Skip missing module checks (wiki vs hydrant comparison)"
     echo "  -f             Skip wiki format checks (only run missing module checks)"
-    echo ""
     echo ""
     echo "Examples:"
     echo "  $0 -m panoply_nmf                           # Check references to specific module"
@@ -72,6 +83,8 @@ show_usage() {
     echo "  $0 -w /path/to/wiki -p /path/to/panoply     # Check missing modules"
     echo "  $0 -w /path/to/wiki -s                      # Skip missing module checks"
     echo "  $0 -f -w /path/to/wiki -p /path/to/panoply  # Only check missing modules"
+    echo "  $0 -w /path/to/wiki -d                      # Run only overview check"
+    echo "  $0 -w /path/to/wiki -b -c                   # Run only sidebar and references checks"
     echo ""
     echo "This script performs comprehensive wiki maintenance including format validation and missing module detection."
 }
@@ -154,7 +167,7 @@ check_sidebar_consistency() {
             
             if [[ "$found" == false ]]; then
                 missing_files=$((missing_files + 1))
-                echo "MISSING FILE: $module (referenced in sidebar but file doesn't exist)" | tee -a "$SIDEBAR_ISSUES_FILE"
+                print_and_log $RED "MISSING FILE: $module (referenced in sidebar but file doesn't exist)" "$SIDEBAR_ISSUES_FILE"
             fi
         fi
     done
@@ -175,15 +188,15 @@ check_sidebar_consistency() {
             
             if [[ "$found" == false ]]; then
                 missing_from_sidebar=$((missing_from_sidebar + 1))
-                echo "MISSING FROM SIDEBAR: $file (file exists but not in sidebar)" | tee -a "$SIDEBAR_ISSUES_FILE"
+                print_and_log $RED "MISSING FROM SIDEBAR: $file (file exists but not in sidebar)" "$SIDEBAR_ISSUES_FILE"
             fi
         fi
     done
     
-    sidebar_issues=$((missing_files + missing_from_sidebar)) # set globally to avoid return errors
+    local sidebar_issues=$((missing_files + missing_from_sidebar)) # set globally to avoid return errors
     if [[ "$sidebar_issues" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Sidebar check complete. Found $missing_files missing files and $missing_from_sidebar files not in sidebar."
-    echo ""
+    print_status $COLOR "Sidebar check complete. Found $missing_files missing files and $missing_from_sidebar files not in sidebar."; echo ""
+    sidebar_issues=$sidebar_issues # set globally to avoid return errors
     return 0
 }
 
@@ -258,8 +271,7 @@ check_internal_references() {
     done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
     
     if [[ "$broken_refs" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Internal references check complete. Found $broken_refs broken references out of $total_refs total."
-    echo ""
+    print_status $COLOR "Internal references check complete. Found $broken_refs broken references out of $total_refs total."; echo ""
     reference_issues=$broken_refs # set globally to avoid return errors
     return 0
 }
@@ -291,6 +303,95 @@ find_module_references() {
     
     echo ""
     echo "Total files referencing '$module_name': $ref_count"
+}
+
+# Function to check module type overview files for completeness
+check_module_type_overviews() {
+    print_status $BLUE "Checking module type overview files for completeness..."
+    
+    local missing_overviews=0
+    local overview_issues=0
+    local total_overviews=0
+    
+    # Create output file
+    > "$OVERVIEW_ISSUES_FILE"
+    echo "# Module Type Overview Issues" > "$OVERVIEW_ISSUES_FILE"
+    echo "# Generated on $(date)" >> "$OVERVIEW_ISSUES_FILE"
+    echo "" >> "$OVERVIEW_ISSUES_FILE"
+
+    module_types=($(ls -d *:-* | awk -F':-' '{print $1}' | sort -u))
+    
+    # Find all module type overview files (files ending with .md that contain module lists)
+    for module_type in "${module_types[@]}"; do
+        overview_file="${WIKI_DIR}/${module_type}.md"
+        # Check if this looks like a module type overview file
+        if [[ ! -f "$overview_file" ]]; then
+            missing_overviews=$((missing_overviews + 1))
+            print_and_log $RED "MISSING OVERVIEW: $module_type.md" "$OVERVIEW_ISSUES_FILE"
+        else
+            print_status $GREEN "FOUND: $module_type.md"
+        
+            total_overviews=$((total_overviews + 1))
+            
+
+            # Find all modules of this type in the wiki
+            local expected_modules=()
+            while read -r module_file; do
+                local module_name=$(basename "$module_file" .md | sed 's/.*:-//')
+                if [[ -n "$module_name" ]]; then
+                    expected_modules+=("$module_name")
+                fi
+            done <<< "$(find "$WIKI_DIR" -name "${module_type}:-*.md" -type f)"
+            
+            # Check for missing modules in the overview
+            local missing_in_overview=0
+            for expected_module in "${expected_modules[@]}"; do
+                # echo "Checking $expected_module"
+                if [[ -n $(grep -Rl "\[$expected_module\]" "$module_type.md") ]]; then
+                    # print_status $GREEN "FOUND: $expected_module in $module_type.md"
+                    continue
+                else
+                    missing_in_overview=$((missing_in_overview + 1))
+                    print_and_log $RED "MISSING IN OVERVIEW: $expected_module not listed in $module_type.md" "$OVERVIEW_ISSUES_FILE"
+                fi
+            done
+
+            # Extract modules listed in the overview file
+            local listed_modules=()
+            while read -r line; do
+                # Extract module name from bullet points (both - and * formats)
+                module_name=$(echo "$line" | sed -r 's/^(.*)\[(.*)\](.*)$/\2/')
+                # echo "Checking $module_name"
+                if (echo "$module_name" | grep -Eq "panoply_"); then
+                    listed_modules+=("$module_name")
+                    # echo "Found $module_name"
+                fi
+            done <<< "$(grep -E '^[-*]\s' "$overview_file")"
+            
+            # Check for extra modules in the overview (not actual files)
+            local extra_in_overview=0
+            for listed_module in "${listed_modules[@]}"; do
+                # echo "Checking $listed_module"
+                if [[ -n $(ls "$WIKI_DIR/${module_type}:-${listed_module}.md") ]]; then
+                    continue
+                else
+                    extra_in_overview=$((extra_in_overview + 1))
+                    print_and_log $YELLOW "EXTRA IN OVERVIEW: $listed_module listed in $module_type.md but no file exists" "$OVERVIEW_ISSUES_FILE"
+                fi
+            done
+            
+            if [[ $((missing_in_overview + extra_in_overview)) -gt 0 ]]; then
+                overview_issues=$((overview_issues + missing_in_overview + extra_in_overview))
+                echo "  Summary for $module_type: $missing_in_overview missing, $extra_in_overview extra" >> "$OVERVIEW_ISSUES_FILE"
+                echo "" >> "$OVERVIEW_ISSUES_FILE"
+            fi
+        fi
+    done
+    
+    if [[ "$overview_issues" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
+    print_status $COLOR "Module type overview check complete. Found $overview_issues issues across $total_overviews overview files, and $missing_overviews missing overview files."; echo ""
+    overview_issues_count=$overview_issues # set globally to avoid return errors
+    return 0
 }
 
 # Function to find orphaned files
@@ -330,7 +431,7 @@ find_orphaned_files() {
     done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
     
     if [[ "$orphaned_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Orphaned files check complete. Found $orphaned_count orphaned files."
+    print_status $COLOR "Orphaned files check complete. Found $orphaned_count orphaned files."; echo ""
     orphaned_files=$orphaned_count # set globally to avoid return errors
     return 0
 }
@@ -383,8 +484,7 @@ check_filename_title_consistency() {
     done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
     
     if [[ "$mismatched_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Filename vs title consistency check complete. Found $mismatched_count violations out of $total_files total."
-    echo ""
+    print_status $COLOR "Filename vs title consistency check complete. Found $mismatched_count violations out of $total_files total."; echo ""
     filename_title_issues=$mismatched_count # set globally to avoid return errors
     return 0
 }
@@ -452,7 +552,8 @@ check_tasks() {
                 # echo "Found module type: $found_module_type"
                 
                 if (echo "$found_module_type" | grep -Eq "Report-Modules|Support-Modules|Data-Preparation-Modules|Data-Analysis-Modules"); then
-                    echo "FOUND: $task_name ($found_module_type)"
+                    # echo "FOUND: $task_name ($found_module_type)"
+                    continue
                 elif [[ "$found_module_type"=="" ]]; then # if not found
                     missing_count=$((missing_count + 1))
                     # Determine suggested module type based on minimal assumptions
@@ -479,9 +580,8 @@ check_tasks() {
     done
     
     if [[ "$missing_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Tasks check complete. Found $missing_count missing modules out of $total_count total (skipped $skipped_count directories without WDL files)."
-    echo ""
-    missing_tasks=$missing_count # internally set global variable to avoid exit-code issues from set -e
+    print_status $COLOR "Tasks check complete. Found $missing_count missing modules out of $total_count total (skipped $skipped_count directories without WDL files)."; echo ""
+    missing_tasks=$missing_count # set globally to avoid return errors
     return 0
 }
 
@@ -511,7 +611,7 @@ check_workflows() {
                 # Check if this workflow exists in any workflow category
                 local found_module_type=$(find_module_type "$workflow_name")
                 
-                if (echo "$found_module_type" | grep -Eq "Workflow|Pipelines"); then
+                if (echo "$found_module_type" | grep -Eq "Workflows|Pipelines"); then
                     echo "FOUND: $workflow_name ($found_module_type)"
                 elif [[ "$found_module_type"=="" ]]; then # if not found
                     missing_count=$((missing_count + 1))
@@ -536,9 +636,8 @@ check_workflows() {
     done
     
     if [[ "$missing_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
-    print_status $COLOR "Workflows check complete. Found $missing_count missing pipelines out of $total_count total (skipped $skipped_count directories without WDL files)."
-    echo ""
-    missing_workflows=$missing_count # internally set global variable to avoid exit-code issues from set -e
+    print_status $COLOR "Workflows check complete. Found $missing_count missing pipelines out of $total_count total (skipped $skipped_count directories without WDL files)."; echo ""
+    missing_workflows=$missing_count # set globally to avoid return errors
     return 0
 }
 
@@ -548,8 +647,9 @@ generate_report() {
     local reference_issues=$2
     local orphaned_files=$3
     local filename_title_issues=$4
-    local missing_tasks=$5
-    local missing_workflows=$6
+    local overview_issues_count=$5
+    local missing_tasks=$6
+    local missing_workflows=$7
     
     print_status $BLUE "Generating summary report..."
     
@@ -567,9 +667,10 @@ Generated on: $(date)
 - Internal reference issues: $reference_issues
 - Orphaned files: $orphaned_files
 - Filename vs title consistency issues: $filename_title_issues
+- Module type overview issues: $overview_issues_count
 - Missing tasks: $missing_tasks
 - Missing workflows: $missing_workflows
-- Total issues: $((sidebar_issues + reference_issues + orphaned_files + filename_title_issues + missing_tasks + missing_workflows))
+- Total issues: $((sidebar_issues + reference_issues + orphaned_files + filename_title_issues + overview_issues_count + missing_tasks + missing_workflows))
 
 ## Sidebar Issues
 $(cat "$SIDEBAR_ISSUES_FILE" 2>/dev/null || echo "No sidebar issues found")
@@ -582,6 +683,9 @@ $(cat "$ORPHANED_FILES_FILE" 2>/dev/null || echo "No orphaned files found")
 
 ## Filename vs Title Consistency Issues
 $(cat "$FILENAME_TITLE_ISSUES_FILE" 2>/dev/null || echo "No filename vs title consistency issues found")
+
+## Module Type Overview Issues
+$(cat "$OVERVIEW_ISSUES_FILE" 2>/dev/null || echo "No module type overview issues found")
 
 ## Missing Modules
 $(cat "$MISSING_TASKS_FILE" 2>/dev/null || echo "No missing tasks found")
@@ -623,6 +727,24 @@ main() {
     mkdir -p "$OUTPUT_DIR"
     
     print_status $GREEN "Wiki directory: $WIKI_DIR"
+    if [[ -n "$PANOPLY_DIR" ]]; then
+        print_status $GREEN "PANOPLY directory: $PANOPLY_DIR"
+    fi
+    
+    # Show which checks will be run
+    echo ""
+    print_status $BLUE "Selected checks:"
+    if [[ "$RUN_ALL_CHECKS" == true ]]; then
+        echo "  - All checks enabled"
+    else
+        if [[ "$RUN_SIDEBAR_CHECK" == true ]]; then echo "  - Sidebar consistency check"; fi
+        if [[ "$RUN_REFERENCES_CHECK" == true ]]; then echo "  - Internal references check"; fi
+        if [[ "$RUN_OVERVIEW_CHECK" == true ]]; then echo "  - Module type overview check"; fi
+        if [[ "$RUN_ORPHANED_CHECK" == true ]]; then echo "  - Orphaned files check"; fi
+        if [[ "$RUN_FILENAME_TITLE_CHECK" == true ]]; then echo "  - Filename vs title consistency check"; fi
+        if [[ "$RUN_MISSING_TASKS_CHECK" == true ]]; then echo "  - Missing tasks check"; fi
+        if [[ "$RUN_MISSING_WORKFLOWS_CHECK" == true ]]; then echo "  - Missing workflows check"; fi
+    fi
     echo ""
     
     # Check if _Sidebar.md exists
@@ -636,41 +758,68 @@ main() {
     local reference_issues=0
     local orphaned_files=0
     local filename_title_issues=0
+    local overview_issues_count=0
     local missing_tasks=0
     local missing_workflows=0
     
-    # Run wiki format checks unless explicitly skipped
+    # Run wiki format checks based on flags
     if [[ "$SKIP_WIKI_FORMAT" != true ]]; then
-        check_sidebar_consistency
-        #sidebar_issues=$? # set internally by check_sidebar_consistency
-        
-        echo ""
-        
-        check_internal_references
-        #reference_issues=$? # set internally by check_internal_references
-        
-        echo ""
-        
-        if [ "$CHECK_ORPHANED" = true ]; then
-            find_orphaned_files
-            #orphaned_files=$? # set internally by find_orphaned_files
+        # Sidebar consistency check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_SIDEBAR_CHECK" == true ]]; then
+            check_sidebar_consistency # sets sidebar_issues internally
             echo ""
         else
-            print_status $YELLOW "Skipping orphaned files check (use -o flag to turn on)"
-            orphaned_files=0
+            sidebar_issues=0
+            print_status $YELLOW "Skipping sidebar consistency check (use -b flag to turn on)"
             echo ""
         fi
         
-        check_filename_title_consistency
-        #filename_title_issues=$? # set internally by check_filename_title_consistency
+        # Internal references check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_REFERENCES_CHECK" == true ]]; then
+            check_internal_references # sets reference_issues internally
+            echo ""
+        else
+            reference_issues=0
+            print_status $YELLOW "Skipping reference files check (use -c flag to turn on)"
+            echo ""
+        fi
         
-        echo ""
+        # Orphaned files check
+        if [[ "$RUN_ORPHANED_CHECK" == true ]]; then
+            find_orphaned_files # sets orphaned_files internally
+            echo ""
+        else
+            orphaned_files=0
+            print_status $YELLOW "Skipping orphaned files check (default is off, even with -a flag; use -e flag to turn on)"
+            echo ""
+        fi
+        
+        # Filename vs title consistency check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_FILENAME_TITLE_CHECK" == true ]]; then
+            check_filename_title_consistency # sets filename_title_issues internally
+            echo ""
+        else
+            filename_title_issues=0
+            print_status $YELLOW "Skipping filename vs title consistency check (use -g flag to turn on)"
+            echo ""
+        fi
+        
+        # Module type overview check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_OVERVIEW_CHECK" == true ]]; then
+            check_module_type_overviews # sets overview_issues_count internally
+            echo ""
+        else
+            overview_issues_count=0
+            print_status $YELLOW "Skipping module type overview check (use -d flag to turn on)"
+            echo ""
+        fi
     else
         print_status $YELLOW "Skipping wiki format checks (-f flag)"
         sidebar_issues=0
         reference_issues=0
         orphaned_files=0
         filename_title_issues=0
+        overview_issues_count=0
         echo ""
     fi
     
@@ -693,8 +842,23 @@ main() {
             exit 1
         fi
         
-        check_tasks
-        check_workflows
+        # Tasks check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_MISSING_TASKS_CHECK" == true ]]; then
+            check_tasks # sets missing_tasks internally
+        else
+            missing_tasks=0
+            print_status $YELLOW "Skipping missing tasks check (use -i flag to turn on)"
+            echo ""
+        fi
+        
+        # Workflows check
+        if [[ "$RUN_ALL_CHECKS" == true || "$RUN_MISSING_WORKFLOWS_CHECK" == true ]]; then
+            check_workflows # sets missing_workflows internally
+        else
+            missing_workflows=0
+            print_status $YELLOW "Skipping missing workflows check (use -j flag to turn on)"
+            echo ""
+        fi
         
         echo ""
     elif [[ "$SKIP_MISSING" == true ]]; then
@@ -710,25 +874,38 @@ main() {
     fi
     
     # Generate summary
-    generate_report $sidebar_issues $reference_issues $orphaned_files $filename_title_issues $missing_tasks $missing_workflows
+    generate_report $sidebar_issues $reference_issues $orphaned_files $filename_title_issues $overview_issues_count $missing_tasks $missing_workflows
     
     echo ""
     print_status $BLUE "Check complete! Review the generated files:"
-    echo "  - $SIDEBAR_ISSUES_FILE"
-    echo "  - $REFERENCE_ISSUES_FILE"
-    if [ "$CHECK_ORPHANED" = true ]; then
+    if [ $RUN_SIDEBAR_CHECK = true ]; then
+        echo "  - $SIDEBAR_ISSUES_FILE"
+    fi
+    if [ $RUN_REFERENCES_CHECK = true ]; then
+        echo "  - $REFERENCE_ISSUES_FILE"
+    fi
+    if [ "$RUN_ORPHANED_CHECK" = true ]; then
         echo "  - $ORPHANED_FILES_FILE"
     fi
-    echo "  - $FILENAME_TITLE_ISSUES_FILE"
+    if [ "$RUN_FILENAME_TITLE_CHECK" = true ]; then
+        echo "  - $FILENAME_TITLE_ISSUES_FILE"
+    fi
+    if [ "$RUN_OVERVIEW_CHECK" = true ]; then
+        echo "  - $OVERVIEW_ISSUES_FILE"
+    fi
     if [[ -n "$PANOPLY_DIR" && "$SKIP_MISSING" != true ]]; then
-        echo "  - $MISSING_TASKS_FILE"
-        echo "  - $MISSING_WORKFLOWS_FILE"
+        if [ "$RUN_MISSING_TASKS_CHECK" = true ]; then
+            echo "  - $MISSING_TASKS_FILE"
+        fi
+        if [ "$RUN_MISSING_WORKFLOWS_CHECK" = true ]; then
+            echo "  - $MISSING_WORKFLOWS_FILE"
+        fi
     fi
     echo "  - $WIKI_FORMAT_REPORT"
     
-    if [[ $((sidebar_issues + reference_issues + orphaned_files + filename_title_issues + missing_tasks + missing_workflows)) -gt 0 ]]; then
+    if [[ $((sidebar_issues + reference_issues + orphaned_files + filename_title_issues + overview_issues_count + missing_tasks + missing_workflows)) -gt 0 ]]; then
         print_status $YELLOW "Found issues that need attention."
-        exit 0
+        exit 0 # don't error; just report issues
     else
         print_status $GREEN "All wiki maintenance checks passed!"
         exit 0
@@ -737,12 +914,22 @@ main() {
 
 # Parse command line arguments
 CHECK_MODULE=""
-CHECK_ORPHANED=false
 PANOPLY_DIR=""
 SKIP_MISSING=false
 SKIP_WIKI_FORMAT=false
 
-while getopts "hvw:p:m:osf" opt; do
+# Individual check flags
+RUN_ALL_CHECKS=false
+
+RUN_SIDEBAR_CHECK=false
+RUN_REFERENCES_CHECK=false
+RUN_OVERVIEW_CHECK=false
+RUN_ORPHANED_CHECK=false
+RUN_FILENAME_TITLE_CHECK=false
+RUN_MISSING_TASKS_CHECK=false
+RUN_MISSING_WORKFLOWS_CHECK=false
+
+while getopts "hvw:p:m:yfabcdegij" opt; do
     case ${opt} in
         h)
             show_usage
@@ -756,14 +943,49 @@ while getopts "hvw:p:m:osf" opt; do
         m)
             CHECK_MODULE="${OPTARG}"
             ;;
-        o)
-            CHECK_ORPHANED=true
-            ;;
-        s)
+        y)
             SKIP_MISSING=true
             ;;
         f)
             SKIP_WIKI_FORMAT=true
+            ;;
+        a)
+            RUN_ALL_CHECKS=true
+            RUN_SIDEBAR_CHECK=true
+            RUN_REFERENCES_CHECK=true
+            RUN_OVERVIEW_CHECK=true
+            #RUN_ORPHANED_CHECK=true # default is off, even with -a flag
+            RUN_FILENAME_TITLE_CHECK=true
+            RUN_MISSING_TASKS_CHECK=true
+            RUN_MISSING_WORKFLOWS_CHECK=true
+            ;;
+        b)
+            RUN_ALL_CHECKS=false
+            RUN_SIDEBAR_CHECK=true
+            ;;
+        c)
+            RUN_ALL_CHECKS=false
+            RUN_REFERENCES_CHECK=true
+            ;;
+        d)  
+            RUN_ALL_CHECKS=false
+            RUN_OVERVIEW_CHECK=true
+            ;;
+        e)
+            #RUN_ALL_CHECKS=false
+            RUN_ORPHANED_CHECK=true
+            ;;
+        g)  
+            RUN_ALL_CHECKS=false
+            RUN_FILENAME_TITLE_CHECK=true
+            ;;
+        i)
+            RUN_ALL_CHECKS=false
+            RUN_MISSING_TASKS_CHECK=true
+            ;;
+        j)
+            RUN_ALL_CHECKS=false
+            RUN_MISSING_WORKFLOWS_CHECK=true
             ;;
         \?) 
             echo "Invalid Option -${OPTARG}" >&2
@@ -775,12 +997,19 @@ done
 
 shift $((OPTIND -1))
 
-# check for wiki directory
-if [ -z "${WIKI_DIR}" ]; then
+# Validate that at least one check type is selected
+if [[ "$RUN_ALL_CHECKS" != true && "$RUN_SIDEBAR_CHECK" != true && "$RUN_REFERENCES_CHECK" != true && "$RUN_OVERVIEW_CHECK" != true && "$RUN_ORPHANED_CHECK" != true && "$RUN_FILENAME_TITLE_CHECK" != true && "$RUN_MISSING_TASKS_CHECK" != true && "$RUN_MISSING_WORKFLOWS_CHECK" != true ]]; then
+    print_status $RED "ERROR: No check type selected. Use -a for all checks or specify individual checks with -b, -c, -d, -e, -g, -i, -j"
     show_usage
     exit 1
 fi
-if [ -z "${WIKI_DIR}" ] || [ ! SKIP_MISSING & -z "${PANOPLY_DIR}" ]; then
+
+# check for wiki directory
+if [[ -z "${WIKI_DIR}" ]]; then
+    show_usage
+    exit 1
+fi
+if [[ -z "${PANOPLY_DIR}" ]] && [ ! SKIP_MISSING ]; then
     show_usage
     exit 1
 fi
