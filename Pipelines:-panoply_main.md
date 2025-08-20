@@ -15,7 +15,7 @@ This pipeline executes the following modules:
 * [panoply_cna_setup](./Support-Modules%3A-panoply_cna_setup)
 * [panoply_cna_correlation](./Data-Analysis-Modules%3A-panoply_cna_correlation)
 * [panoply_cna_correlation_report](./Report-Modules%3A-panoply_cna_correlation_report)
-* [panoply_association_workflow](./Data-Analysis-Modules%3A-panoply_association)
+* [panoply_association_workflow](./Workflows%3A-panoply_association_workflow)
 * [panoply_accumulate](./Support-Modules%3A-panoply_accumulate)
 * [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf)
 * [panoply_ssgsea](./Data-Analysis-Modules%3A-panoply_ssgsea)

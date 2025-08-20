@@ -52,4 +52,4 @@ Tarball of files containing the following in the `association` subdirectory, for
 * Heatmap of significant differential markers (`*-markers-heatmap.pdf`)
 * Classifier performance contingency tables (`*-analysis-model-results.txt`)
 * Table of prediction results for training data (`*-train-results-*.csv`) and testing data (`*-test-results.csv`) using all classifiers
-* GSEA outputs, along with `.gct`. and `.cls` input files, for each binary class (in `*-gsea-analysis/` subdirectory).
+* GSEA outputs, along with `.gct`. and `.cls` input files, for binary classes (in `*-gsea-analysis/` subdirectory).
