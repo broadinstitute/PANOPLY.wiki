@@ -450,38 +450,31 @@ check_filename_title_consistency() {
     echo "" >> "$FILENAME_TITLE_ISSUES_FILE"
     
     # Check each .md file
-    while read -r file; do
-        local filename=$(basename "$file" .md)
-        if [ "$filename" = "_Sidebar" ]; then
-            continue  # Skip sidebar file
+    while read -r module_file; do
+        local module_name=$(basename "$module_file" .md | sed 's/.*:-//')
+        # echo "Checking $module_name"
+        if (echo "$module_name" | grep -Eqv "panoply_"); then
+                    # echo "Skipping $module_file"
+                    continue
         fi
         
         total_files=$((total_files + 1))
-        # # Check if filename follows convention: (module_type)-(panoply_*)
-        # if ! echo "$filename" | grep -q "^[^-]*-panoply_"; then
-        #     mismatched_count=$((mismatched_count + 1))
-        #     echo "FILENAME CONVENTION VIOLATION: $filename.md doesn't follow 'module_type-panoply_*' pattern" | tee -a "$FILENAME_TITLE_ISSUES_FILE"
-        #     echo "  Expected: 'module_type-panoply_*' (e.g., 'Data-Analysis-Modules-panoply_nmf')" >> "$FILENAME_TITLE_ISSUES_FILE"
-        #     echo "  Found: '$filename'" >> "$FILENAME_TITLE_ISSUES_FILE"
-        #     echo "" >> "$FILENAME_TITLE_ISSUES_FILE"
-        #     continue
-        # fi
-        
-        # Extract module name from filename (after the last dash)
-        local module_name=$(echo "$filename" | sed 's/.*-//')
         
         # Check first line for title format: # ```(module_name)```
-        local first_line=$(head -n 1 "$file")
+        local first_line=$(head -n 1 "$module_file" | tr -d '\r') # trim carriage return, if found
         local expected_title="# \`\`\`$module_name\`\`\`"
         
         if [ "$first_line" != "$expected_title" ]; then
             mismatched_count=$((mismatched_count + 1))
-            print_and_log $RED "TITLE FORMAT VIOLATION: $filename.md has incorrect title format" "$FILENAME_TITLE_ISSUES_FILE"
-            echo "  Expected: '$expected_title'" >> "$FILENAME_TITLE_ISSUES_FILE"
-            echo "  Found: '$first_line'" >> "$FILENAME_TITLE_ISSUES_FILE"
+            print_and_log $RED "TITLE FORMAT VIOLATION: $module_name.md has incorrect title format" "$FILENAME_TITLE_ISSUES_FILE"
+            print_and_log $NC "Expected: $expected_title" "$FILENAME_TITLE_ISSUES_FILE"
+            print_and_log $NC "Found:    $first_line" "$FILENAME_TITLE_ISSUES_FILE"
+            # # check for hidden character differences
+            # echo $expected_title | od -c
+            # echo $first_line | od -c
             echo "" >> "$FILENAME_TITLE_ISSUES_FILE"
         fi
-    done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
+    done <<< "$(find "$WIKI_DIR" -name "*:-*.md" -type f)"
     
     if [[ "$mismatched_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
     print_status $COLOR "Filename vs title consistency check complete. Found $mismatched_count violations out of $total_files total."; echo ""

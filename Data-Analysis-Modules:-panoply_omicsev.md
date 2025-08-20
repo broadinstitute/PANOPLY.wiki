@@ -1,4 +1,4 @@
-# `panoply_omicsev`
+# ```panoply_omicsev```
 
 ### Description
 
