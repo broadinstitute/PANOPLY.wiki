@@ -10,7 +10,7 @@ This pipeline executes the following modules and pipelines:
 * [panoply_immune_analysis_report](./Report-Modules%3A-panoply_immune_analysis_report)
 * [panoply_blacksheep](./Data-Analysis-Modules%3A-panoply_blacksheep)
 * [panoply_blacksheep_report](./Report-Modules%3A-panoply_blacksheep_report)
-* [panoply_nmf_workflow](./Pipelines%3A-panoply_nmf_workflow)
+* [panoply_nmf_workflow](./Workflows%3A-panoply_nmf_workflow)
 
 ## Input
 
@@ -20,8 +20,8 @@ Required inputs:
 * ```job_id```: (String) An identifier name given to the job
 * ```run_ptmsea```: please see `run_ptmsea` input parameter in [panoply_main](./Pipelines%3A-panoply_main)
 * ```run_cmap```: please see `run_cmap` input parameter in [panoply_main](./Pipelines%3A-panoply_main)
-* ```run_mo_nmf```: (String) ```true``` to run the [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf) workflow on all omes combined or ```false``` to skip
-* ```run_so_nmf```: (String) ```true``` to run the [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf) workflow on each ome independently or ```false``` to skip
+* ```run_mo_nmf```: (String) ```true``` to run the [panoply_nmf_internal](./Workflows%3A-panoply_nmf_internal_workflow) workflow on all omes combined or ```false``` to skip
+* ```run_so_nmf```: (String) ```true``` to run the [panoply_nmf_internal](./Workflows%3A-panoply_nmf_internal_workflow) workflow on each ome independently or ```false``` to skip
 * ```rna_data```: (`.gct` file, default = this.rna_v3_ss) Input rna data matrix
 * ```cna_data```: (`.gct` file, default = this.cna_ss) Input cna data matrix
 
@@ -41,7 +41,7 @@ This file contains complete results from all pipelines and modules run. The dire
 * `results`:
 	- `proteogenomic_analysis`: contains all results from `panoply_main` including a folder called `all_html_reports` which contains all reports produced from the `panoply_main` pipeline. If `panoply_cmap_analysis` was run, a folder named `proteome_cmap_analysis` will be present containing results from this module. Please see the outputs from [panoply_main](./Pipelines%3A-panoply_main) for more information.
 	- `blacksheep_outlier`: contains a folder for each ome type it was run on. Each ome folder will contain `panoply_blacksheep` results. Please see the outputs from [panoply_blacksheep](./Data-Analysis-Modules%3A-panoply_blacksheep) for more information.
-	- `nmf`: contains results from [panoply_nmf](./Pipelines%3A-panoply_nmf_workflow)
+	- `nmf`: contains results from [panoply_nmf](./Workflows%3A-panoply_nmf_workflow)
 	- `immune_analysis`: contains results from [panoply_immune_analysis](./Data-Analysis-Modules%3A-panoply_immune_analysis)
 
 2. `all_reports.zip`

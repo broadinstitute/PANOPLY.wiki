@@ -109,7 +109,7 @@ extract_sidebar_modules() {
 
 # Function to get all .md files in wiki directory
 get_wiki_files() {
-    find "$WIKI_DIR" -name "*.md" -type f | while read -r file; do
+    find "$WIKI_DIR" -maxdepth 1 -name "*.md" -type f | while read -r file; do
         basename "$file" .md
     done | sort -u
 }
@@ -268,7 +268,7 @@ check_internal_references() {
                 print_and_log $RED "BROKEN REFERENCE: In $filename, link '$link_text' points to '$link_target' which doesn't exist" "$REFERENCE_ISSUES_FILE"
             fi
         done <<< "$(grep -o '\[[^]]*\]([^)]*)' "$file")"
-    done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
+    done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "*.md" -type f)"
     
     if [[ "$broken_refs" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
     print_status $COLOR "Internal references check complete. Found $broken_refs broken references out of $total_refs total."; echo ""
@@ -299,7 +299,7 @@ find_module_references() {
                 echo "    Line $line"
             done <<< "$(grep -n "$module_name" "$file")"
         fi
-    done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
+    done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "*.md" -type f)"
     
     echo ""
     echo "Total files referencing '$module_name': $ref_count"
@@ -341,7 +341,7 @@ check_module_type_overviews() {
                 if [[ -n "$module_name" ]]; then
                     expected_modules+=("$module_name")
                 fi
-            done <<< "$(find "$WIKI_DIR" -name "${module_type}:-*.md" -type f)"
+            done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "${module_type}:-*.md" -type f)"
             
             # Check for missing modules in the overview
             local missing_in_overview=0
@@ -422,13 +422,13 @@ find_orphaned_files() {
                     break
                 fi
             fi
-        done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
+        done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "*.md" -type f)"
         
         if [[ "$referenced" == false ]]; then
             orphaned_count=$((orphaned_count + 1))
             echo "ORPHANED: $filename.md (not referenced by any other file)" | tee -a "$ORPHANED_FILES_FILE"
         fi
-    done <<< "$(find "$WIKI_DIR" -name "*.md" -type f)"
+    done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "*.md" -type f)"
     
     if [[ "$orphaned_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
     print_status $COLOR "Orphaned files check complete. Found $orphaned_count orphaned files."; echo ""
@@ -474,7 +474,7 @@ check_filename_title_consistency() {
             # echo $first_line | od -c
             echo "" >> "$FILENAME_TITLE_ISSUES_FILE"
         fi
-    done <<< "$(find "$WIKI_DIR" -name "*:-*.md" -type f)"
+    done <<< "$(find "$WIKI_DIR" -maxdepth 1 -name "*:-*.md" -type f)"
     
     if [[ "$mismatched_count" -gt 0 ]]; then COLOR=$YELLOW; else COLOR=$GREEN; fi
     print_status $COLOR "Filename vs title consistency check complete. Found $mismatched_count violations out of $total_files total."; echo ""

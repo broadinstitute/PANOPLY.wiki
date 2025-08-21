@@ -2,7 +2,7 @@
 
 ## Description
 
-PANOPLY workflow to compare sample-membership in a given annotation, between two or more annotation-files. Can optionally take a "primary" annotation file, to be highlighted in the report, and placed in the center of all three-way sankey-diagrams.  It is used in the [panoply_nmf_workflow](https://github.com/broadinstitute/PANOPLY/wiki/Pipelines%3A-panoply_nmf_workflow) workflow compare the results of unsupervised non-negative matrix factorization (NMF)-based clustering, across different clustering-attempts. 
+PANOPLY workflow to compare sample-membership in a given annotation, between two or more annotation-files. Can optionally take a "primary" annotation file, to be highlighted in the report, and placed in the center of all three-way sankey-diagrams.  It is used in the [panoply_nmf_workflow](https://github.com/broadinstitute/PANOPLY/wiki/Workflows%3A-panoply_nmf_workflow) workflow compare the results of unsupervised non-negative matrix factorization (NMF)-based clustering, across different clustering-attempts. 
 
 The workflow expects an array of sample-annotation file with shared sample-IDs, and a column specifying which annotation-values should be visualized.
 

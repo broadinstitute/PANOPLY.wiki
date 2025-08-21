@@ -23,7 +23,7 @@ This module compiles the outputs of multiple [panoply_nmf_internal_workflow](htt
 
 * Sankey Results (if run)
 	- ```sankey_tar```: (File) Tar file containing sankey diagram results of [panoply_sankey](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_sankey)
-	- ```sankey_report```: (File) Summary reports of sankey-diagram comparisons
+	- ```sankey_report```: (File) Summary reports of sankey-diagram comparisons from [panoply_sankey_report](https://github.com/broadinstitute/PANOPLY/wiki/Report-Modules%3A-panoply_sankey_report)
 
 
 ## Output
