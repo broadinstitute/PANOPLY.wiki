@@ -26,15 +26,12 @@ Optional inputs:
 
 ## Output
 
-An output tar file that contains the outlier analysis results in a directory called "blacksheep." Subdirectories with the results for "positive" and "negative" outlier analysis include:
-
-* Outlier count table (`*_outliers_table.csv`): result of initial outlier calculation at the input feature level. Binary table indicating whether or not a given sample contains an outlier for a particular feature; 0 = not outlier, 1 = outlier. **Note**: This is the only output if no `groups_file` is provided.
-* Aggregated outlier count table (`aggregated_*_outliers_table.csv`): outlier count table collapsed to the gene level. Indicates number of outlier features that correspond to a particular gene symbol for a given sample.
-* Fraction of outliers table (`fraction_*_outliers_per_feature.csv`): ratio of features that are outliers to total features for a given gene symbol in a given sample; table of the fraction of features corresponding to a given gene symbol that are outliers.
-* Groups-File Specific Results:
-  - Outlier analysis results (`outlieranalysis_for_*.csv`): results from Fisher's Exact Test for every comparison group given by the groups file. Table includes gene symbols, p-values, fdr values, and breakdown of numbers in the contigency table (ie in-group, out-group, outliers, not outliers).
-  - Heatmaps depicting the fraction of outlier features in significantly (fdr < ```fdr_value```) enriched genes, saved as both pdf and png files (`*.pdf` and `*.png`)
-  - Analysis Log (`outlier_analysis_log.csv`): Log of all attempted comparisons; lists the outlier directionality (`pos_neg`), the comparison annotation-of-interest (`annotation`), the ingroup used for a binary comparison (`ingroup`), the filename prefix associated with that comparison (`binary_annotation`), and whether the comparison produced figures (`has_heatmap`). Used in the report module to retrieve results files by name.
-
-
-* List of genes significantly (fdr < ```fdr_value```) enriched in each comparison group, corresponding to rownames of heatmaps (significant_genes_*.txt)
+* ```tar_out```: An output tar file that contains the outlier analysis results in a directory called "blacksheep." Subdirectories with the results for "positive" and "negative" outlier analysis include:
+  * Outlier count table (`*_outliers_table.csv`): result of initial outlier calculation at the input feature level. Binary table indicating whether or not a given sample contains an outlier for a particular feature; 0 = not outlier, 1 = outlier. **Note**: This is the only output if no `groups_file` is provided.
+  * Aggregated outlier count table (`aggregated_*_outliers_table.csv`): outlier count table collapsed to the gene level. Indicates number of outlier features that correspond to a particular gene symbol for a given sample.
+  * Fraction of outliers table (`fraction_*_outliers_per_feature.csv`): ratio of features that are outliers to total features for a given gene symbol in a given sample; table of the fraction of features corresponding to a given gene symbol that are outliers.
+  * Groups-File Specific Results:
+    - Outlier analysis results (`outlieranalysis_for_*.csv`): results from Fisher's Exact Test for every comparison group given by the groups file. Table includes gene symbols, p-values, fdr values, and breakdown of numbers in the contigency table (ie in-group, out-group, outliers, not outliers).
+    - Heatmaps depicting the fraction of outlier features in significantly (fdr < ```fdr_value```) enriched genes, saved as both pdf and png files (`*.pdf` and `*.png`)
+    - Analysis Log (`outlier_analysis_log.csv`): Log of all attempted comparisons; lists the outlier directionality (`pos_neg`), the comparison annotation-of-interest (`annotation`), the ingroup used for a binary comparison (`ingroup`), the filename prefix associated with that comparison (`binary_annotation`), and whether the comparison produced figures (`has_heatmap`). Used in the report module to retrieve results files by name.
+  * List of genes significantly (fdr < ```fdr_value```) enriched in each comparison group, corresponding to rownames of heatmaps (significant_genes_*.txt)

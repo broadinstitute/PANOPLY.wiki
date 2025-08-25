@@ -97,6 +97,7 @@ To test for overrepresentation of categorical variables defined under `group.col
 * ```zscore_mode```: (String, default = "rowcol") z-score mode: `row` (z-score rows), `col` (z-score columns), `rowcol` (z-score rows and then columns). Note that z-scoring can also be performed directly in the [panoply_nmf](https://github.com/broadinstitute/PANOPLY/wiki/Data-Analysis-Modules%3A-panoply_nmf) module.
 
 #### panoply_nmf
+
 * ```kmin```: (Int, default = 2) Minimal factorization rank.
 * ```kmax```: (Int, default = 8) Maximal factorization rank.
 * ```exclude_2```: (Boolean, default = TRUE) If TRUE, 'k=2' will be excluded from calculation of the optimal rank.
@@ -106,15 +107,16 @@ To test for overrepresentation of categorical variables defined under `group.col
 
 * ```sd_filt_min```: (Float, default = 0.05) Lowest percentile of standard deviation (SD) across row to remove from the data. 0 means all data will be used, 0.1 means 10 percent of the data with lowest SD will be removed. Will be applied before z-scoring. Controlled by `sd_filt` in `.yaml` file
 * ```sd_filt_mode```: (String, default = "global") Determines how the SD filter will be applied to the multi-omics data matrix. Controlled by `filt_mode` in `.yaml` file.
-  - ```global```: apply filter globally to the multi-omics data matrix
-  - ```separate```: apply filter to each data type separately
-  - ```equal```: filter the multi-omics data matrix such that each data type will be represented by the same number of features. The number of features used to represent each data type _N<sub>feat</sub>_ is determined by the data type with smallest number of features. Other data types will be filtered to retain the _N<sub>feat</sub>_ most variable features.
+  - `global`: apply filter globally to the multi-omics data matrix
+  - `separate`: apply filter to each data type separately
+  - `equal`: filter the multi-omics data matrix such that each data type will be represented by the same number of features. The number of features used to represent each data type _N<sub>feat</sub>_ is determined by the data type with smallest number of features. Other data types will be filtered to retain the _N<sub>feat</sub>_ most variable features.
 * ```z_score```: (Boolean, default = TRUE) If TRUE, the data matrix will be z-scored according to yaml-exclusive paramter `z_szore_mode`.
-* ```zscore_mode```: (String, default = "rowcol") z-score mode: `row` (z-score rows), `col` (z-score columns), `rowcol` (z-score rows and then columns).
+* ```z_score_mode```: (String, default = "rowcol") z-score mode: `row` (z-score rows), `col` (z-score columns), `rowcol` (z-score rows and then columns).
 
 * ```gene_column```: (String, default = "geneSymbol") (optional) Column name in rdesc in the GCT file that contains gene symbols, used for adding additional feature-annotations. Controlled by global-parameter `gene_id_col` in `.yaml` file.
 * ```organism_id```: (String, default = "human") (optional) Organism type, used for gene-mapping if gene_col is provided. Support for \'human\' (Hs), \'mouse\' (Mm), or \'rat\' (Rn). Controlled by global-parameter `organism` in `.yaml` file.
 * ```output_prefix```: (String, default = "results_nmf") name of the output ```.tar``` file.
+* ```yaml_file```: (`.yaml` file) master-parameters.yaml
 
 
 

@@ -9,10 +9,11 @@ If a primary annotation-file data was provided to ```panoply_sankey```, this ann
 ## Input
 
 ### Required inputs:
-* ```tarball```: (`.tar` file) tarball from ```panoply_sankey```
+* ```annot_of_comparison```: (String) annotation value compared in ```panoply_sankey```
+* ```sankey_tar```: (`.tar` file) tarball from ```panoply_sankey```
 * ```label```: (String) label used in the report title
 
 
 ## Output
 
-* ```report```: (`.html` file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.
+* ```report_out```: (`.html` file) Interactive [R Markown](https://rmarkdown.rstudio.com/) report.
