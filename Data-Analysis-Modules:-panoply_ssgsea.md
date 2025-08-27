@@ -24,25 +24,25 @@ For more information about the GSEA method and MSigDB please visit http://softwa
 * ```correl_type```: (String) Correlation type: "z.score" (default), "rank", "symm.rank".
 * ```global_fdr```: (Boolean) If TRUE global FDR across all data columns is calculated (default: FALSE).
 * ```min_overlap```: (Integer) Minimal overlap between signature and data set (default: 10).
-* ```tolerate_min_overlap_err``` (String) true/false toggle for tolerating "not-enough-overlap" errors. Recommended value is FALSE.
+* ```tolerate_min_overlap_err``` (String) Internal parameter. TRUE/FALSE toggle for tolerating "not-enough-overlap" errors. Recommended value is FALSE.
 * ```nperm```: (Integer) Number of permutations (default: 1000).
 * ```output_score_type```: (String) Score type: "ES" - enrichment score,  "NES" - normalized ES (default).
 * ```sample_norm_type```: (String) Sample normalization: "rank"(default), "log", "log.rank"
 * ```statistic```: (String) Test statistic: "area.under.RES" (default), "Kolmogorov-Smirnov"
 * ```weight```: (Float) When weight=0, all genes have the same weight; if weight>0 actual values matter and can change the resulting score (default: 0.75).
-* ```output_prefix```: (String) File prefix for output files.
+* ```output_prefix```: (String, default="results-ssgsea") File prefix for output files.
 
 ## Output
 
 * ```results```: (`.tar.gz` file) tarball including:
-
-* `${output_prefix}-scores.gct`: GCT file with enrichment scores as data matrix (@mat)
-* `${output_prefix}-pvalues.gct`: GCT file with nominal p-values as data matrix (@mat)
-* `${output_prefix}-fdr-pvalues.gct`: GCT file with FDR-corrected p-values as data matrix (@mat)
-* `${output_prefix}-combined.gct`: GCT file with enrichment scores as data matrix (@mat) as well as nominal and FDR-corrected p-values as row-description metadata (@rdesc).
-* `${output_prefix}-parameters.txt`: Text file summarizing parameters.
-* `${output_prefix}-ssgse.log.txt`: Text file tracking progess.
-* `signature_gct`: Directory with individual GCT files (one for each gene set) with the original data used as input for ssGSEA/PTM-SEA as data matrix (@mat).
+  * `${output_prefix}-scores.gct`: GCT file with enrichment scores as data matrix (@mat)
+  * `${output_prefix}-pvalues.gct`: GCT file with nominal p-values as data matrix (@mat)
+  * `${output_prefix}-fdr-pvalues.gct`: GCT file with FDR-corrected p-values as data matrix (@mat)
+  * `${output_prefix}-combined.gct`: GCT file with enrichment scores as data matrix (@mat) as well as nominal and FDR-corrected p-values as row-description metadata (@rdesc).
+  * `${output_prefix}-parameters.txt`: Text file summarizing parameters.
+  * `${output_prefix}-ssgse.log.txt`: Text file tracking progess.
+  * `signature_gct`: Directory with individual GCT files (one for each gene set) with the original data used as input for ssGSEA/PTM-SEA as data matrix (@mat).
+* ```ssgsea_min_overlap_err```: (Boolean) Internal parameter. TRUE if all pathways returned a "not-enough-overlap" error; relevant when `tolerate_min_overlap_err=TRUE`. Can be used to automatically skip [the report module](./Report-Modules%3A-panoply_ssgsea_report.md) in a workflow context.
 
 	
 ## References
