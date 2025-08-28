@@ -113,7 +113,7 @@ extract_wdl_params() {
     fi
 
     local is_workflow=false
-    if [[ $(grep -cn "task .* {" "$wdl_file") -gt 1 ]]; then
+    if [[ $(grep -cn "task .* {" "$wdl_file") != 1 ]]; then
         # if we have a workflow with multiple tasks
         local is_workflow=true
     fi
@@ -122,12 +122,22 @@ extract_wdl_params() {
         local input_start=$(($(grep -n "workflow .* {" "$wdl_file" | cut -d: -f1)+1))
         # get (first) call to tasks
         local input_end=$(($(grep -n -m 1 "call .* {" "$wdl_file" | cut -d: -f1)-1))
+        if [[ input_end -eq -1 ]]; then # if there is no call, check for scatter
+            local input_end=$(($(grep -n "scatter " "$wdl_file" | cut -d: -f1)-1))
+        fi
+        if [[ input_end -eq -1 ]]; then # if there is no call, check for scatter
+            print_status $YELLOW "⚠️  Error in WDL formatting ('$module_name')..."
+            return 1
+        fi
         # get output start
         local output_start=$(($(grep -n "output {" "$wdl_file" | cut -d: -f1 | tail -n 1)+1))
     else
         # otherwise, use the values from the first task
         local input_start=$(($(grep -n "task .* {" "$wdl_file" | cut -d: -f1)+1))
         local input_end=$(($(grep -n "command {" "$wdl_file" | cut -d: -f1)-1))
+        if [[ input_end -eq -1 ]]; then # if there is no command {, check for command <<<
+            local input_end=$(($(grep -En "command +?<<<" "$wdl_file" | cut -d: -f1)-1))
+        fi
         # get output start
         local output_start=$(($(grep -n "output {" "$wdl_file" | cut -d: -f1)+1))
     fi
@@ -146,15 +156,15 @@ extract_wdl_params() {
     if [[ "$param_type" == "input" ]]; then
         # Look for inputs in WDL
         sed -n "${input_start},${input_end}p" "$wdl_file" |
-        grep -E  "^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)" | \
-        sed -E 's/^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)/\2/' | \
+        grep -E  "^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\[?[A-Za-z0-9_\?]*\]?,?\[?[A-Za-z0-9_\?]*\]?\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)" | \
+        sed -E 's/^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\[?[A-Za-z0-9_\?]*\]?,?\[?[A-Za-z0-9_\?]*\]?\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)/\2/' | \
         grep -Ev "memory|disk_space|num_threads|num_preemptions" | \
         sort -u
     elif [[ "$param_type" == "output" ]]; then
         # Look for output declarations in WDL
         sed -n "${output_start},${output_end}p" "$wdl_file" |
-        grep -E  "^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)" | \
-        sed -E "s/^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)/\2/" | \
+        grep -E  "^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\[?[A-Za-z0-9_\?]*\]?,?\[?[A-Za-z0-9_\?]*\]?\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)" | \
+        sed -E "s/^[[:space:]]*([A-Za-z0-9_\?]+\[?[A-Za-z0-9_\?]*\[?[A-Za-z0-9_\?]*\]?,?\[?[A-Za-z0-9_\?]*\]?\]?.?)[[:space:]]+([[A-Za-z0-9_]+)(.*)/\2/" | \
         sort -u
     fi
 }

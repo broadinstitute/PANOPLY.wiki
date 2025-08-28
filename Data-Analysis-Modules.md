@@ -11,6 +11,7 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 * [panoply_mimp](./Data-Analysis-Modules%3A-panoply_mimp)
 * [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf)
 * [panoply_nmf_postprocess](./Data-Analysis-Modules%3A-panoply_nmf_postprocess)
+* [panoply_omicsev](./Data-Analysis-Modules%3A-panoply_omicsev)
 * [panoply_quilts](./Data-Analysis-Modules%3A-panoply_quilts)
 * [panoply_rna_protein_correlation](./Data-Analysis-Modules%3A-panoply_rna_protein_correlation)
 * [panoply_sankey](./Data-Analysis-Modules%3A-panoply_sankey)

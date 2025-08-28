@@ -4,6 +4,7 @@ The following links provide documentation on each PANOPLY Data Preparation Modul
 
 * [panoply_normalize_ms_data](./Data-Preparation-Modules%3A-panoply_normalize_ms_data)
 * [panoply_filter](./Data-Preparation-Modules%3A-panoply_filter)
+* [panoply_preprocess_gct](./Data-Preparation-Modules%3A-panoply_preprocess_gct)
 * [panoply_ptm_normalization](./Data-Preparation-Modules%3A-panoply_ptm_normalization)
 * [panoply_parse_sm_table](./Data-Preparation-Modules%3A-panoply_parse_sm_table)
 * [panoply_sampleqc](./Data-Preparation-Modules%3A-panoply_sampleqc)

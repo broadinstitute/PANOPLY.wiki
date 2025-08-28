@@ -20,8 +20,8 @@ The workflow consists of two modules:
 
 ### Required inputs:
 * ```annot_files```: (Array[File]+) array of sample-annotation files to be compared (accepts multiple file-format, but prefers `.tsv`)
-* ```annot_labels```: (Array[String]+) array of labels uniquely identifying each annotation file (must match length and order of `annot_files`)
-
+* ```annot_file_labels```: (Array[String]+) array of labels uniquely identifying each annotation file (must match length and order of `annot_files`)
+* ```label```: (String) prefix for naming the output tar file
 
 ### Optional inputs:
 * ```annot_file_primary```: (File) sample-annotation file which should be highlighted/centered in diagrams (accepts multiple file-format, but prefers `.tsv`)
@@ -30,6 +30,7 @@ The workflow consists of two modules:
 * ```id_column```: id column for identifying entries (e.g. "Sample.ID"); uses rownames if not provided
 * ```annot_column```: annotation column for sankey comparisons (e.g. "NMF.consensus")
 * ```annot_prefix```: prefix to prepend to annotation values (e.g. "C" -> C1 C2 C3, instead of 1 2 3)
+* ```color_str```: (String) comma-separated string of colors to use for sankey diagrams (e.g. '#AA0000,#0000AA' will assign annotations-subvalues colors on a gradient from red to blue)
  
  
 ## Output

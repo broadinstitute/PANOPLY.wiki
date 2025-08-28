@@ -63,7 +63,7 @@ Optional inputs:
   * Enrichment these extreme samples in various sample annotation groups (`*-sig-genes-enrichment.csv` and `*-sig-genes-enrichment-pval*.csv` with the latter showing only group that are enriched with `p.value < alpha`
   * Overlap of trans genes with extreme genes in CMAP profiles (based on z-score); `*-sig-genes-overlap.gmt` lists overlap for each significant candidate driver gene and these results are graphically shown in `*-sig-genes-overlap.pdf`
   * Input (`*-permuted-genes-???.gmt`) and output results (`*-permutation-*`) for all permutations 
-* ```ssgseaOutput```: ssGSEA analysis on the cis/trans-correlation values from [```panoply_cmap_annnotate```](./Support-Modules%3A-panoply_cmap_annnotate) .
+* ```ssgseaOutput```: ssGSEA analysis on the cis/trans-correlation values from [```panoply_cmap_annnotate```](./Support-Modules%3A-panoply_cmap_annotate) .
 
 ## References
 * Lamb, J., Crawford, E.D., Peck, D., Modell, J.W., Blat, I.C., Wrobel, M.J., Lerner, J., Brunet, J.-P., Subramanian, A., Ross, K.N., et al. (2006). The Connectivity Map: using gene-expression signatures to connect small molecules, genes, and disease. *Science* 313, 1929–1935.
