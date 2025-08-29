@@ -11,6 +11,7 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 * [panoply_cna_correlation](./Data-Analysis-Modules%3A-panoply_cna_correlation)
 * [panoply_cons_clust](./Data-Analysis-Modules%3A-panoply_cons_clust)
 * [panoply_immune_analysis](./Data-Analysis-Modules%3A-panoply_immune_analysis)
+* [panoply_metaboanalyst](./Data-Analysis-Modules%3A-panoply_metaboanalyst)
 * [panoply_mimp](./Data-Analysis-Modules%3A-panoply_mimp)
 * [panoply_nmf](./Data-Analysis-Modules%3A-panoply_nmf)
 * [panoply_nmf_postprocess](./Data-Analysis-Modules%3A-panoply_nmf_postprocess)

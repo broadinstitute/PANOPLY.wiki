@@ -5,6 +5,7 @@ Workflows link together a few related modules-- typically an analysis module and
 * [panoply_blacksheep_workflow](./Workflows%3A-panoply_blacksheep_workflow)
 * [panoply_clumps_ptm_workflow](./Workflows%3A-panoply_clumps_ptm_workflow)
 * [panoply_association_workflow](./Workflows%3A-panoply_association_workflow)
+* [panoply_metaboanalyst_workflow](./Workflows%3A-panoply_metaboanalyst_workflow)
 * [panoply_nmf_workflow](./Workflows%3A-panoply_nmf_workflow)
 * [panoply_nmf_internal_workflow](./Workflows%3A-panoply_nmf_internal_workflow)
 * [panoply_sankey_workflow](./Workflows%3A-panoply_sankey_workflow)
