@@ -4,6 +4,7 @@ PANOPLY Report Modules generate an interactive R markdown report rendered into H
 
 * [panoply_association_report](./Report-Modules%3A-panoply_association_report)
 * [panoply_blacksheep_report](./Report-Modules%3A-panoply_blacksheep_report)
+* [panoply_clumps_ptm_report](./Report-Modules%3A-panoply_clumps_ptm_report)
 * [panoply_cna_correlation_report](./Report-Modules%3A-panoply_cna_correlation_report)
 * [panoply_cons_clust_report](./Report-Modules%3A-panoply_cons_clust_report)
 * [panoply_immune_analysis_report](./Report-Modules%3A-panoply_immune_analysis_report)

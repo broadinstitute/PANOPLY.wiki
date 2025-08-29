@@ -17,6 +17,7 @@ This pipeline executes the following modules and pipelines:
 
 * ```yaml```: (`.yaml` file) parameters in `yaml` format
 * ```job_id```: (String) An identifier name given to the job
+* ```groups_file```: (File, default = this.groups_ss) The annotation file for the given ome data, subsetted to annotations of interest and used for analyses. Can be manually overriden for relevant modules (below).
 
 #### -Omic Inputs
 **NOTE:** at least one *must* be specified):

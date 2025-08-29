@@ -4,6 +4,9 @@ The following links provide documentation on each PANOPLY Data Analysis Module:
 
 * [panoply_association](./Data-Analysis-Modules%3A-panoply_association)
 * [panoply_blacksheep](./Data-Analysis-Modules%3A-panoply_blacksheep)
+* [panoply_clumps_ptm_diffexp](./Data-Analysis-Modules%3A-panoply_clumps_ptm_diffexp)
+* [panoply_clumps_ptm](./Data-Analysis-Modules%3A-panoply_clumps_ptm)
+* [panoply_clumps_ptm_postprocess](./Data-Analysis-Modules%3A-panoply_clumps_ptm_postprocess)
 * [panoply_cmap_analysis](./Data-Analysis-Modules%3A-panoply_cmap_analysis)
 * [panoply_cna_correlation](./Data-Analysis-Modules%3A-panoply_cna_correlation)
 * [panoply_cons_clust](./Data-Analysis-Modules%3A-panoply_cons_clust)

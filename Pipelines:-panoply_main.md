@@ -16,8 +16,8 @@ This pipeline executes the following modules:
 * Data and Sample QC
 	* [panoply_sampleqc](./Data-Preparation-Modules%3A-panoply_sampleqc)
 	* [panoply_sampleqc_report](./Report-Modules%3A-panoply_sampleqc_report)
-	* [panoply_cosmo](./Report-Modules%3A-panoply_cosmo)
-	* [panoply_omicsev](./Report-Modules%3A-panoply_omicsev)
+	* [panoply_cosmo](Data-Preparation-Modules%3A-panoply_cosmo.md)
+	* [panoply_omicsev](Data-Analysis-Modules%3A-panoply_omicsev.md)
 
 * Proteogenomic Analyses
 	* [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)

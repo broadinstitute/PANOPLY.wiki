@@ -12,7 +12,7 @@ Note: This module currently does not work on ```groups_file``` annotations that 
 
 Required inputs:
 
-* ```input_gct```: (`.gct` file) normalized data table in the form of a GCT. Any ome type is accepted, will be aggregated to gene level.
+* ```input_gct```: (`.gct` file) normalized data table in the form of a GCT.
 * ```master_yaml```: (`.yaml` file) master parameters file
 * ```output_prefix```: (String) prefix for naming the output tar file
 
