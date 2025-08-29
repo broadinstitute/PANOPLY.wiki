@@ -16,8 +16,6 @@ The report provides:
 
 ## Input
 
-### Required inputs:
-
 * ```tarball```: (`.tar` file) tarball from ```panoply_normalize_ms_data```
 * ```label```: (String) label used in the report title
 * ```type```: (String) data type

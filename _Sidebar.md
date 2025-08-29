@@ -65,6 +65,8 @@
     * [panoply_metaboanalyst_workflow](./Workflows%3A-panoply_metaboanalyst_workflow)
     * [panoply_nmf_workflow](./Workflows%3A-panoply_nmf_workflow)
     * [panoply_nmf_internal_workflow](./Workflows%3A-panoply_nmf_internal_workflow)
+    * [panoply_normalize_filter_workflow](./Workflows%3A-panoply_normalize_filter_workflow)
+    * [panoply_process_SM_table](./Workflows%3A-panoply_process_SM_table)
     * [panoply_sankey_workflow](./Workflows%3A-panoply_sankey_workflow)
     * [panoply_ssgsea_workflow](./Workflows%3A-panoply_ssgsea_workflow)
   * [Pipelines](./Pipelines)
