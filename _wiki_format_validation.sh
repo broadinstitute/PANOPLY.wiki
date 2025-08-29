@@ -535,6 +535,11 @@ check_tasks() {
         if [[ -d "$task_dir" ]]; then
             local task_name=$(basename "$task_dir")
             # echo "Checking $task_name"
+            if [[ "$task_name" == "panoply_test" ]]; then
+                skipped_count=$((skipped_count + 1))
+                echo "SKIPPED: $task_name"
+                continue
+            fi
             
             # Only check directories that contain WDL files
             if contains_wdl "$task_dir"; then

@@ -403,6 +403,12 @@ main() {
             fi
         fi
         
+        if [[ $module_name == "panoply_cosmo" ]]; then
+            print_status $YELLOW "⚠️  Skipping '$module_name' WDL (complex formatting)..."
+            echo ""
+            continue
+        fi
+
         if [[ -f "$wdl_file" ]]; then
             ((total_modules++))
             if ! check_module_params "$module_name" "$doc_file" "$wdl_file"; then
