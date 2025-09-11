@@ -66,7 +66,6 @@ This pipeline executes the following modules:
 * ```na_max```: please see `naMax` input parameter in [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
 * ```duplicate_gene_policy```: please see `duplicate_gene_policy` input parameter in [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
 * ```gene_id_col```: please see `gene_id_col` input parameter in [panoply_harmonize](./Support-Modules%3A-panoply_harmonize)
-* ```organism```: organism type of database; 'human' by default
 
 * ```standalone```: (String, default = ```false```) set to ```true``` to run as a self-contained module; when running `panoply_main` pipeline use ```false```
 * ```geneset_db```: (String, default = this.gseaDB) please see `gene_set_database` input parameter in [panoply_ssgsea](./Data-Analysis-Modules%3A-panoply_ssgsea)
